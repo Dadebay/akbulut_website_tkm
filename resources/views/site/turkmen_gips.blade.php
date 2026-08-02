@@ -1,5 +1,25 @@
 @extends('layouts.site')
 
+@section('seo_title'){{ app()->getLocale() === 'ru' ? 'Туркмен Гипс' : (app()->getLocale() === 'tk' ? 'Türkmen Gips' : 'Turkmen Gips') }}@endsection
+@section('seo_description'){{ app()->getLocale() === 'ru' ? 'Новый завод «Туркмен Гипс» — совместный проект ES Ak Bulut и Министерства промышленности Туркменистана. 250 000 тонн строительных смесей и 20 млн м² гипсокартона в год. Открытие в 2026 году.' : (app()->getLocale() === 'tk' ? '«Türkmen Gips» täze zawody — ES Ak Bulut we Türkmenistanyň Senagat ministrliginiň bilelikdäki taslamasy. Ýyllyk 250 000 tonna we 20 million m² gips karton. 2026-njy ýylda açylar.' : 'New "Turkmen Gips" plant — joint project of ES Ak Bulut and Ministry of Industry of Turkmenistan. 250,000 tons of dry mixes and 20M m² gypsum board per year. Opening 2026.') }}@endsection
+@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'Туркмен Гипс, гипсокартон Туркменистан, сухие строительные смеси, гипс, штукатурка, шпаклёвка, цементная смесь, гипсовая плита, стеновые панели, строительный завод Туркменистан, ES Ak Bulut, производство 2026, строительные материалы, Ашхабад, гипсовый завод, сухая смесь для штукатурки, монтажный гипс, гипсокартонные плиты, перегородки, строительство, облицовка, кладочная смесь, затирка, клей для плитки, шпатлёвка, фасадная штукатурка' : (app()->getLocale() === 'tk' ? 'Türkmen Gips, gipskarton Türkmenistan, gury gurluşyk garyndylary, gips, suwag, şpaklýowka, sement garyndysy, gips plitasy, diwar panelleri, gurluşyk zawody Türkmenistan, ES Ak Bulut, önümçilik 2026, gurluşyk materiallary, Aşgabat, gips zawody, suwag üçin gury garyndy, gurnama gipsi, gipskarton plitalary, bölümler, gurluşyk, örtük, örme garyndysy, çig, kafel ýelimi, şpaklýowka, daşky suwag' : 'Turkmen Gips, gypsum board Turkmenistan, dry construction mixes, gypsum, plaster, filler, cement mix, gypsum tile, wall panels, construction factory Turkmenistan, ES Ak Bulut, production 2026, building materials, Ashgabat, gypsum plant, dry mix plaster, mounting gypsum, plasterboard, partitions, construction, cladding, masonry mix, grout, tile adhesive, putty, facade plaster') }}@endsection
+@section('og_title'){{ app()->getLocale() === 'ru' ? 'Новый завод «Туркмен Гипс»' : (app()->getLocale() === 'tk' ? 'Täze «Türkmen Gips» Zawody' : 'New "Turkmen Gips" Plant') }}@endsection
+@section('og_description'){{ app()->getLocale() === 'ru' ? 'Совместный проект ES Ak Bulut и Министерства промышленности Туркменистана. Открытие в 2026 году.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut we Türkmenistanyň Senagat ministrliginiň bilelikdäki taslamasy. 2026-njy ýylda açylar.' : 'Joint project of ES Ak Bulut and Ministry of Industry of Turkmenistan. Opening in 2026.') }}@endsection
+@section('og_image'){{ asset('images/gips.webp') }}@endsection
+
+@section('jsonld')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "{{ app()->getLocale() === 'ru' ? 'Главная' : (app()->getLocale() === 'tk' ? 'Baş sahypa' : 'Home') }}", "item": "{{ url('/') }}" },
+    { "@type": "ListItem", "position": 2, "name": "{{ app()->getLocale() === 'ru' ? 'Завод «Туркмен Гипс»' : (app()->getLocale() === 'tk' ? '«Türkmen Gips» Zawody' : '\"Turkmen Gips\" Plant') }}", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endsection
+
 @section('css')
 <style>
     :root {
@@ -378,16 +398,16 @@
                     <!-- Carousel Items -->
                     <div class="carousel-inner">
                         <div class="carousel-item active">
-                            <img src="{{ asset('images/new_images/1.webp') }}" alt="Turkmen Gips Plant 1">
+                            <img src="{{ asset('images/new_images/1.webp') }}" alt="Turkmen Gips Plant 1" loading="lazy">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('images/new_images/2.webp') }}" alt="Turkmen Gips Plant 2">
+                            <img src="{{ asset('images/new_images/2.webp') }}" alt="Turkmen Gips Plant 2" loading="lazy">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('images/new_images/3.webp') }}" alt="Turkmen Gips Plant 3">
+                            <img src="{{ asset('images/new_images/3.webp') }}" alt="Turkmen Gips Plant 3" loading="lazy">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('images/new_images/4.webp') }}" alt="Turkmen Gips Plant 4">
+                            <img src="{{ asset('images/new_images/4.webp') }}" alt="Turkmen Gips Plant 4" loading="lazy">
                         </div>
                     </div>
 

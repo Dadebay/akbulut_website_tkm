@@ -31,6 +31,10 @@ class GalleryController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'gallery_image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         //
         $gallery = Gallery::create([
             'caption_ru' => $request->get('caption_ru'),
@@ -72,6 +76,10 @@ class GalleryController extends Controller
      */
     public function update(Request $request, Gallery $gallery)
     {
+        $request->validate([
+            'gallery_image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $gallery->update([
             'caption_en' => $request->get('caption_en'),
             'caption_ru' => $request->get('caption_ru'),

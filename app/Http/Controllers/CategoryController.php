@@ -31,6 +31,10 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'category_image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $category = Category::create([
             'name_ru'=>$request->get('name_ru'),
             'name_tk'=>$request->get('name_tk'),
@@ -72,6 +76,10 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
+        $request->validate([
+            'category_image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $category->update([
             'name_en'=>$request->get('name_en'),
             'name_tk'=>$request->get('name_tk'),

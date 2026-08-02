@@ -30,6 +30,10 @@ class NewsController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'images.*' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $news = News::create([
             'title_en'=>$request->get('name_en'),
             'title_ru'=>$request->get('name_ru'),
@@ -77,6 +81,10 @@ class NewsController extends Controller
      */
     public function update(Request $request, News $news)
     {
+        $request->validate([
+            'images.*' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $news->media->pluck('id')->diff($request->old_photos)->map(function($id) use ($news){
             $news->deleteMedia($id);
         });
@@ -114,6 +122,10 @@ class NewsController extends Controller
 
     public function upload(Request $request)
     {
+        $request->validate([
+            'upload' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $news = new News();
         $news->id = 0;
         $news->exists = true;

@@ -1,5 +1,45 @@
 @extends('layouts.site')
 
+@section('seo_title'){{ app()->getLocale() === 'ru' ? 'Продукты' : (app()->getLocale() === 'tk' ? 'Önümler' : 'Products') }}@endsection
+@section('seo_description'){{ app()->getLocale() === 'ru' ? 'Полный каталог подвесных потолочных систем ES Ak Bulut: виниловые 60×60, 60×120, Lay-in, Clip-in системы, профили и комплектующие. Высокое качество, производство Туркменистан.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut asma potolok sistemleriniň doly katalogu: winil 60×60, 60×120, Lay-in, Clip-in. Ýokary hil, Türkmenistan önümçiligi.' : 'Full catalog of ES Ak Bulut suspended ceiling systems: vinyl 60×60, 60×120, Lay-in, Clip-in, profiles and accessories. High quality, Turkmenistan production.') }}@endsection
+@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'каталог потолков, виниловые потолки 60x60, виниловые потолки 60x120, lay-in потолок, clip-in потолок, T-профиль для потолка, L-угловой профиль, главный профиль 3600 мм, крестообразный профиль 1200 мм, крестообразный профиль 600 мм, пружинная клипса, металлический дюбель, подвес для потолка, потолочный подвес, омега профиль, клипсы для клип-ин, монтажная площадка, прижимная клипса, акустический потолок, минеральная потолочная плитка, кассетный металлический потолок, потолочные системы, Акбулут, Ак Булут, Туркменистан, Ашхабад, строительные материалы, отделочные материалы, потолочные комплектующие, крепёжные изделия' : (app()->getLocale() === 'tk' ? 'potolok katalogu, winil potolok 60x60, winil potolok 60x120, lay-in potolok, clip-in potolok, T-profil, L-burç profili, esasy profil 3600 mm, kesiş profil 1200 mm, kesiş profil 600 mm, ýaý klips, metal dübel, potolok asgyçy, omega profil, klip-in klipsleri, gurnama meýdançasy, basyş takogy, akustik potolok, mineral potolok plitasy, kaset metal potolok, potolok sistemleri, Akbulut, Ak Bulut, Türkmenistan, Aşgabat, gurluşyk materiallary, bezeg materiallary, potolok goşundylary, berkidiş önümleri' : 'ceiling catalog, vinyl ceiling 60x60, vinyl ceiling 60x120, lay-in ceiling, clip-in ceiling, T-bar profile, L-wall angle, main runner 3600mm, cross tee 1200mm, cross tee 600mm, spring clip, metal dowel, ceiling hanger, omega profile, clip-in clips, quick hanger, pressure wedge, acoustic ceiling, mineral ceiling tile, cassette metal ceiling, ceiling systems, Akbulut, Ak Bulut, Turkmenistan, Ashgabat, construction materials, finishing materials, ceiling accessories, fasteners') }}@endsection
+@section('og_title'){{ app()->getLocale() === 'ru' ? 'Каталог подвесных потолков — Акбулут' : (app()->getLocale() === 'tk' ? 'Asma Potolok Katalogu — Akbulut' : 'Suspended Ceiling Catalog — Akbulut') }}@endsection
+@section('og_description'){{ app()->getLocale() === 'ru' ? 'Виниловые, Lay-in, Clip-in потолочные системы от ES Ak Bulut.' : (app()->getLocale() === 'tk' ? 'Winil, Lay-in, Clip-in potolok sistemleri — ES Ak Bulut.' : 'Vinyl, Lay-in, Clip-in ceiling systems by ES Ak Bulut.') }}@endsection
+@section('og_image'){{ asset('images/products.webp') }}@endsection
+
+@section('jsonld')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "{{ app()->getLocale() === 'ru' ? 'Главная' : (app()->getLocale() === 'tk' ? 'Baş sahypa' : 'Home') }}", "item": "{{ url('/') }}" },
+    { "@type": "ListItem", "position": 2, "name": "{{ app()->getLocale() === 'ru' ? 'Каталог продуктов' : (app()->getLocale() === 'tk' ? 'Önümler' : 'Products') }}", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@php
+    $productSchemas = [];
+    foreach($products ?? [] as $p) {
+        $p = is_array($p) ? (object)$p : $p;
+        $pPhotos = is_array($p->photos ?? null) ? (object)($p->photos) : ($p->photos ?? null);
+        $pImage = $pPhotos->thumb ?? $pPhotos->original ?? asset('images/placeholder.webp');
+        $productSchemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            'name' => $p->name ?? '',
+            'description' => strip_tags(\Illuminate\Support\Str::limit($p->description ?? '', 200)),
+            'image' => $pImage,
+            'brand' => ['@type' => 'Brand', 'name' => 'ES Ak Bulut'],
+            'offers' => ['@type' => 'Offer', 'priceCurrency' => 'TMT', 'availability' => 'https://schema.org/InStock', 'seller' => ['@type' => 'Organization', 'name' => 'ES Ak Bulut']],
+        ];
+    }
+@endphp
+@if(!empty($productSchemas))
+<script type="application/ld+json">{{ json_encode(['@context' => 'https://schema.org', '@type' => 'ItemList', 'itemListElement' => array_map(fn($s,$i) => ['@type'=>'ListItem','position'=>$i+1,'item'=>$s], $productSchemas, array_keys($productSchemas))], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) }}</script>
+@endif
+@endsection
+
 @section('css')
 <link rel="stylesheet" href="{{asset('css/jquery.fancybox.css')}}">
 <style>
@@ -309,7 +349,7 @@
                     </a>
                     @foreach ($categories as $cat)
                         @php $cat = is_array($cat) ? (object)$cat : $cat; @endphp
-                        <a href="{{ route('category.products', ['category_id' => $cat->id]) }}"
+                        <a href="{{ $cat->slug ? route('category.products.slug', ['slug' => $cat->slug]) : route('category.products', ['category_id' => $cat->id]) }}"
                            class="mobile-cat-chip {{ $category_id == $cat->id ? 'active' : '' }}">
                             {{ $cat->name }}
                         </a>
@@ -338,7 +378,7 @@
                                 @foreach ($categories as $cat)
                                     @php $cat = is_array($cat) ? (object)$cat : $cat; @endphp
                                     <li class="{{ $category_id == $cat->id ? 'active' : '' }}">
-                                        <a href="{{ route('category.products', ['category_id' => $cat->id]) }}">
+                                        <a href="{{ $cat->slug ? route('category.products.slug', ['slug' => $cat->slug]) : route('category.products', ['category_id' => $cat->id]) }}">
                                             <span>{{ $cat->name }}</span>
                                             <span class="arrow">›</span>
                                         </a>
@@ -375,7 +415,7 @@
                                     $item       = is_array($item) ? (object)$item : $item;
                                     $name       = $item->name ?? 'Product';
                                     $photos     = is_array($item->photos ?? null) ? (object)$item->photos : ($item->photos ?? null);
-                                    $image      = $photos->thumb ?? $photos->original ?? asset('images/placeholder.png');
+                                    $image      = $photos->thumb ?? $photos->original ?? asset('images/placeholder.webp');
                                 @endphp
                                 <div class="product-card">
                                     <a class="product-card__img-wrap fancybox"
@@ -415,9 +455,11 @@
 @endsection
 
 @section('js')
-<script src="{{asset('js/jquery.fancybox.js')}}"></script>
 <script>
-    $(document).ready(function () {
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = '{{ asset('js/jquery.fancybox.js') }}';
+    s.onload = function () {
         $('.fancybox').fancybox({
             openEffect : 'fade',
             closeEffect: 'fade',
@@ -425,7 +467,9 @@
                 this.title = $(this.element).data('caption');
             }
         });
-    });
+    };
+    document.body.appendChild(s);
+});
 </script>
 @endsection
 

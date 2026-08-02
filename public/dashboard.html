@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f3460">
+<title>Akbulut HJ — Marketing Command Center</title>
+<link rel="apple-touch-icon" href="/images/akbulut_ru.webp">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: #0a0e1a; color: #e2e8f0; min-height: 100vh; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 16px; padding-bottom: 100px; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 16px; padding: 24px 20px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .header .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+  .header .logo span { color: #d4a843; }
+  .header .status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #a0aec0; }
+  .header .dot { width: 8px; height: 8px; background: #48bb78; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* KPI GRID */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: #131b2e; border: 1px solid #1f2942; border-radius: 14px; padding: 18px 16px; position: relative; overflow: hidden; }
+  .kpi::before { content:''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, #d4a843); }
+  .kpi .label { font-size: 11px; color: #718096; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+  .kpi .value { font-size: 30px; font-weight: 800; color: #fff; margin-top: 6px; line-height: 1; }
+  .kpi .trend { font-size: 12px; margin-top: 8px; font-weight: 600; }
+  .kpi .trend.up { color: #48bb78; }
+  .kpi .trend.down { color: #f56565; }
+  .kpi.gold { --accent: #d4a843; }
+  .kpi.blue { --accent: #4299e1; }
+  .kpi.green { --accent: #48bb78; }
+  .kpi.red { --accent: #f56565; }
+
+  /* SECTION */
+  .section { background: #131b2e; border: 1px solid #1f2942; border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
+  .section h2 { font-size: 14px; font-weight: 700; color: #d4a843; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+  /* PIPELINE */
+  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pipe-stage { background: #0a0e1a; border-radius: 10px; padding: 12px 8px; text-align: center; border: 1px solid #1f2942; }
+  .pipe-stage .stage-num { font-size: 24px; font-weight: 800; color: #fff; }
+  .pipe-stage .stage-label { font-size: 10px; color: #718096; text-transform: uppercase; margin-top: 4px; font-weight: 600; }
+  .pipe-stage.active { background: rgba(212,168,67,0.1); border-color: #d4a843; }
+
+  /* ACTIVITY LIST */
+  .activity-list { display: flex; flex-direction: column; gap: 10px; }
+  .activity { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: #0a0e1a; border-radius: 10px; border-left: 3px solid var(--type-color, #4299e1); }
+  .activity.lead { --type-color: #48bb78; }
+  .activity.email { --type-color: #4299e1; }
+  .activity.alert { --type-color: #f56565; }
+  .activity.ad { --type-color: #d4a843; }
+  .activity .icon { width: 36px; height: 36px; border-radius: 50%; background: var(--type-color); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; font-weight: 700; }
+  .activity .content { flex: 1; min-width: 0; }
+  .activity .content .title { font-size: 14px; color: #e2e8f0; font-weight: 600; }
+  .activity .content .meta { font-size: 12px; color: #718096; margin-top: 2px; }
+
+  /* PROSPECT LIST */
+  .prospect-list { display: flex; flex-direction: column; gap: 8px; }
+  .prospect { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px; background: #0a0e1a; border-radius: 10px; border: 1px solid #1f2942; }
+  .prospect .info { flex: 1; min-width: 0; }
+  .prospect .info .name { font-size: 14px; font-weight: 700; color: #fff; }
+  .prospect .info .city { font-size: 12px; color: #a0aec0; margin-top: 2px; }
+  .prospect .status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .prospect .status.contacted { background: rgba(66,153,225,0.15); color: #63b3ed; }
+  .prospect .status.replied { background: rgba(72,187,120,0.15); color: #68d391; }
+  .prospect .status.negotiating { background: rgba(212,168,67,0.2); color: #f6ad55; }
+  .prospect .status.silent { background: rgba(160,174,192,0.15); color: #a0aec0; }
+  .prospect .action { background: #d4a843; color: #1a1a2e; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; }
+
+  /* COUNTRIES BAR */
+  .country-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .country-bar::-webkit-scrollbar { display: none; }
+  .country { background: #0a0e1a; border: 1px solid #1f2942; border-radius: 10px; padding: 10px 14px; min-width: 110px; text-align: center; flex-shrink: 0; }
+  .country .flag { font-size: 24px; }
+  .country .name { font-size: 11px; color: #a0aec0; margin-top: 2px; font-weight: 600; }
+  .country .leads { font-size: 16px; font-weight: 800; color: #fff; margin-top: 4px; }
+  .country.active { border-color: #d4a843; }
+
+  /* QUICK ACTIONS */
+  .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .action-btn { background: linear-gradient(135deg, #1a1a2e, #0f3460); border: 1px solid #1f2942; border-radius: 12px; padding: 16px 12px; color: #fff; text-decoration: none; text-align: center; transition: transform 0.1s; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .action-btn:active { transform: scale(0.97); }
+  .action-btn .ico { font-size: 22px; }
+  .action-btn.gold { background: linear-gradient(135deg, #d4a843, #b8902b); color: #1a1a2e; }
+
+  /* BOTTOM NAV */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,14,26,0.95); backdrop-filter: blur(12px); border-top: 1px solid #1f2942; padding: 8px 0 16px; display: flex; justify-content: space-around; z-index: 100; }
+  .nav-btn { background: none; border: none; color: #718096; padding: 8px 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; }
+  .nav-btn.active { color: #d4a843; }
+  .nav-btn .ico { font-size: 20px; }
+
+  /* REFRESH */
+  .refresh-info { text-align: center; font-size: 11px; color: #4a5568; margin-top: 12px; padding-bottom: 8px; }
+
+  /* HIDDEN */
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">АК <span>БУЛУТ</span></div>
+    <div class="status"><div class="dot"></div> CANLI · <span id="time">--:--</span></div>
+  </div>
+
+  <!-- KPI'lar -->
+  <div class="kpi-grid">
+    <div class="kpi gold">
+      <div class="label">Bugün Lead</div>
+      <div class="value" id="kpi-leads-today">0</div>
+      <div class="trend up">↑ son 24 saat</div>
+    </div>
+    <div class="kpi blue">
+      <div class="label">Site Ziyaretçi (7g)</div>
+      <div class="value" id="kpi-visitors">9</div>
+      <div class="trend up">+15%</div>
+    </div>
+    <div class="kpi green">
+      <div class="label">Email Açılma</div>
+      <div class="value" id="kpi-opens">0%</div>
+      <div class="trend">veri bekleniyor</div>
+    </div>
+    <div class="kpi red">
+      <div class="label">PMax Harcama</div>
+      <div class="value" id="kpi-adspend">$0</div>
+      <div class="trend">son 7 gün</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD TAB -->
+  <div id="tab-dashboard">
+
+    <!-- PIPELINE -->
+    <div class="section">
+      <h2>🎯 Sales Pipeline — Kazakistan</h2>
+      <div class="pipeline">
+        <div class="pipe-stage active">
+          <div class="stage-num">4</div>
+          <div class="stage-label">Outreach</div>
+        </div>
+        <div class="pipe-stage">
+          <div class="stage-num">0</div>
+          <div class="stage-label">Cevap</div>
+        </div>
+        <div class="pipe-stage">
+          <div class="stage-num">0</div>
+          <div class="stage-label">Görüşme</div>
+        </div>
+        <div class="pipe-stage">
+          <div class="stage-num">0</div>
+          <div class="stage-label">İmzalı</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AKTİF ÜLKELER -->
+    <div class="section">
+      <h2>🌍 Aktif Pazarlar</h2>
+      <div class="country-bar">
+        <div class="country active"><div class="flag">🇰🇿</div><div class="name">Kazakistan</div><div class="leads">4</div></div>
+        <div class="country"><div class="flag">🇺🇿</div><div class="name">Özbekistan</div><div class="leads">—</div></div>
+        <div class="country"><div class="flag">🇦🇿</div><div class="name">Azerbaycan</div><div class="leads">—</div></div>
+        <div class="country"><div class="flag">🇬🇪</div><div class="name">Gürcistan</div><div class="leads">—</div></div>
+        <div class="country"><div class="flag">🇦🇲</div><div class="name">Ermenistan</div><div class="leads">—</div></div>
+        <div class="country"><div class="flag">🇦🇫</div><div class="name">Afganistan</div><div class="leads">—</div></div>
+        <div class="country"><div class="flag">🇰🇬</div><div class="name">Kırgızistan</div><div class="leads">—</div></div>
+        <div class="country"><div class="flag">🇹🇷</div><div class="name">Türkiye</div><div class="leads">—</div></div>
+      </div>
+    </div>
+
+    <!-- SON AKTİVİTE -->
+    <div class="section">
+      <h2>⚡ Son Aktivite</h2>
+      <div class="activity-list" id="activity-list">
+        <div class="activity ad">
+          <div class="icon">📊</div>
+          <div class="content">
+            <div class="title">PMax kampanya yayında</div>
+            <div class="meta">Kazakhstan · 0 impression · Düzeltme gerekli</div>
+          </div>
+        </div>
+        <div class="activity email">
+          <div class="icon">✉️</div>
+          <div class="content">
+            <div class="title">Outreach emaili gönderildi ✅</div>
+            <div class="meta">4 firma · NV Company, POTOLKOFF, Damu, Armstrong KZ · 29.05.2026</div>
+          </div>
+        </div>
+        <div class="activity lead">
+          <div class="icon">🎯</div>
+          <div class="content">
+            <div class="title">/ru/distributor yayında</div>
+            <div class="meta">Profesyonel landing page · Form aktif</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROSPECTS TAB -->
+  <div id="tab-prospects" class="hidden">
+    <div class="section">
+      <h2>🎯 Kazakistan Tier 1</h2>
+      <div class="prospect-list">
+        <div class="prospect">
+          <div class="info">
+            <div class="name">NV Company LTD</div>
+            <div class="city">Almaty · Armstrong + Knauf distribütörü</div>
+          </div>
+          <span class="status contacted">İletişim</span>
+        </div>
+        <div class="prospect">
+          <div class="info">
+            <div class="name">POTOLKOFF</div>
+            <div class="city">Astana · 40K m² stok · Multi-brand</div>
+          </div>
+          <span class="status contacted">İletişim</span>
+        </div>
+        <div class="prospect">
+          <div class="info">
+            <div class="name">Damu Construction</div>
+            <div class="city">Almaty · Private label fırsat</div>
+          </div>
+          <span class="status contacted">İletişim</span>
+        </div>
+        <div class="prospect">
+          <div class="info">
+            <div class="name">Armstrong KZ</div>
+            <div class="city">Almaty · Armstrong odaklı</div>
+          </div>
+          <span class="status contacted">İletişim</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔥 Tier 2 — Bu Hafta</h2>
+      <div class="prospect-list">
+        <div class="prospect">
+          <div class="info">
+            <div class="name">LS 2020 LadyStroy</div>
+            <div class="city">Shymkent · Güney KZ</div>
+          </div>
+          <span class="status silent">Beklemede</span>
+        </div>
+        <div class="prospect">
+          <div class="info">
+            <div class="name">MLC Group</div>
+            <div class="city">Astana · Grillato uzmanı</div>
+          </div>
+          <span class="status silent">Beklemede</span>
+        </div>
+        <div class="prospect">
+          <div class="info">
+            <div class="name">BIGLINE</div>
+            <div class="city">3 şehir · 20K+ ürün</div>
+          </div>
+          <span class="status silent">Beklemede</span>
+        </div>
+        <div class="prospect">
+          <div class="info">
+            <div class="name">ЛидерИнвест</div>
+            <div class="city">Almaty · 2004'ten beri</div>
+          </div>
+          <span class="status silent">Beklemede</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIONS TAB -->
+  <div id="tab-actions" class="hidden">
+    <div class="section">
+      <h2>⚡ Hızlı Aksiyonlar</h2>
+      <div class="actions">
+        <a href="https://wa.me/77051303749" target="_blank" class="action-btn gold">
+          <div class="ico">💬</div>NV Company<br>WhatsApp
+        </a>
+        <a href="https://wa.me/77789994262" target="_blank" class="action-btn gold">
+          <div class="ico">💬</div>POTOLKOFF<br>WhatsApp
+        </a>
+        <a href="https://wa.me/77471931000" target="_blank" class="action-btn gold">
+          <div class="ico">💬</div>Damu Construction<br>WhatsApp
+        </a>
+        <a href="https://wa.me/77079800980" target="_blank" class="action-btn gold">
+          <div class="ico">💬</div>Armstrong KZ<br>WhatsApp
+        </a>
+        <a href="mailto:nv-potolok@mail.ru?subject=Прямые поставки от производителя&body=Здравствуйте! Akbulut HJ из Туркменистана. Производитель подвесных потолков. ISO 9001. Прямые заводские цены — на 20-30%25 ниже Armstrong. Можем выслать прайс?" class="action-btn">
+          <div class="ico">✉️</div>NV Company<br>Email
+        </a>
+        <a href="mailto:mitra79@mail.ru?subject=Прямые поставки от производителя" class="action-btn">
+          <div class="ico">✉️</div>POTOLKOFF<br>Email
+        </a>
+        <a href="https://akbulut.info/ru/distributor" target="_blank" class="action-btn">
+          <div class="ico">🌐</div>Distributor<br>Sayfası
+        </a>
+        <a href="https://ads.google.com/aw/campaigns" target="_blank" class="action-btn">
+          <div class="ico">📊</div>Google Ads<br>Panel
+        </a>
+        <a href="https://analytics.google.com/" target="_blank" class="action-btn">
+          <div class="ico">📈</div>GA4<br>Analytics
+        </a>
+        <a href="https://app.brevo.com/transactional/statistics/overview" target="_blank" class="action-btn">
+          <div class="ico">📬</div>Brevo<br>Email Logs
+        </a>
+        <a href="https://eu1.make.com/organization/7744245/dashboard" target="_blank" class="action-btn">
+          <div class="ico">⚙️</div>Make.com<br>Automation
+        </a>
+        <a href="https://akbulut.info" target="_blank" class="action-btn">
+          <div class="ico">🏠</div>akbulut.info<br>Ana Site
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="refresh-info">⟳ Otomatik güncelleme · Her 5 dk · Son: <span id="last-refresh">--:--</span></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-btn active" data-tab="dashboard">
+    <div class="ico">📊</div>Dashboard
+  </button>
+  <button class="nav-btn" data-tab="prospects">
+    <div class="ico">🎯</div>Prospects
+  </button>
+  <button class="nav-btn" data-tab="actions">
+    <div class="ico">⚡</div>Aksiyonlar
+  </button>
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[id^="tab-"]').forEach(t => t.classList.add('hidden'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+    });
+  });
+
+  // Clock
+  function updateTime() {
+    const now = new Date();
+    const t = now.toTimeString().substring(0, 5);
+    document.getElementById('time').textContent = t;
+    document.getElementById('last-refresh').textContent = t;
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+
+  // Auto refresh every 5 minutes
+  setInterval(() => { window.location.reload(); }, 300000);
+
+  // Fetch live KPIs (placeholder — will connect to Make.com webhook)
+  // TODO: GET https://hook.eu1.make.com/[live-kpi-endpoint] → update DOM
+</script>
+
+</body>
+</html>

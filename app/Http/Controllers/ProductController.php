@@ -57,6 +57,11 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'images.*' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+            'product_sliders.*' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $product = Product::create([
             'name_ru'=> $request->get('name_ru'),
             'name_en'=> $request->get('name_en'),
@@ -117,6 +122,11 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
+        $request->validate([
+            'images.*' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+            'product_sliders.*' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $product->getMedia('products')->pluck('id')->diff($request->old_photos)->map(function($id) use ($product){
             $product->deleteMedia($id);
         });
@@ -171,6 +181,10 @@ class ProductController extends Controller
 
     public function upload(Request $request)
     {
+        $request->validate([
+            'upload' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         $Product = new Product();
         $Product->id = 0;
         $Product->exists = true;

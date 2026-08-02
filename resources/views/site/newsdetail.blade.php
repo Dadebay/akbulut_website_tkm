@@ -1,5 +1,49 @@
 @extends('layouts.site')
 
+@php
+    $ndTitle  = $news->title ?? 'Akbulut Habarlary';
+    $ndDesc   = \Illuminate\Support\Str::limit(strip_tags($news->body ?? ''), 160);
+    $ndPhotos = is_array($news->photos ?? null) ? (object)($news->photos) : ($news->photos ?? null);
+    $ndImage  = $ndPhotos->original ?? $ndPhotos->thumb ?? asset('images/akbulut_en.webp');
+@endphp
+
+@section('seo_title'){{ $ndTitle }}@endsection
+@section('seo_description'){{ $ndDesc ?: (app()->getLocale() === 'ru' ? 'Читайте подробнее на сайте ES Ak Bulut.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut saýtynda has giňişleýin okaň.' : 'Read more on ES Ak Bulut website.')) }}@endsection
+@section('og_type')article@endsection
+@section('og_title'){{ $ndTitle }}@endsection
+@section('og_description'){{ $ndDesc }}@endsection
+@section('og_image'){{ $ndImage }}@endsection
+
+@section('jsonld')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ e($ndTitle) }}",
+  "description": "{{ e($ndDesc) }}",
+  "image": "{{ $ndImage }}",
+  "url": "{{ url()->current() }}",
+  "datePublished": "{{ $news->created_at ?? now()->toISOString() }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "ES Ak Bulut",
+    "logo": { "@type": "ImageObject", "url": "{{ asset('images/mini_logo_rounded.png') }}" }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "{{ app()->getLocale() === 'ru' ? 'Главная' : (app()->getLocale() === 'tk' ? 'Baş sahypa' : 'Home') }}", "item": "{{ url('/') }}" },
+    { "@type": "ListItem", "position": 2, "name": "{{ app()->getLocale() === 'ru' ? 'Новости' : (app()->getLocale() === 'tk' ? 'Habarlar' : 'News') }}", "item": "{{ route('web.allnews') }}" },
+    { "@type": "ListItem", "position": 3, "name": "{{ e($ndTitle) }}", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endsection
+
 @section('css')
 <style>
     /* ── News Detail Page ── */
@@ -173,7 +217,7 @@
 @php
     $news        = is_array($news) ? (object)$news : $news;
     $newsPhotos  = is_array($news->photos ?? null) ? (object)$news->photos : $news->photos;
-    $newsImage   = $newsPhotos->original ?? $newsPhotos->thumb ?? asset('images/placeholder.png');
+    $newsImage   = $newsPhotos->original ?? $newsPhotos->thumb ?? asset('images/placeholder.webp');
     $newsTitle   = $news->title ?? '';
     $newsBody    = $news->body ?? '';
     $newsDate    = $news->posted_date ?? $news->created_at ?? date('Y-m-d');
@@ -199,7 +243,7 @@
 
     {{-- Article --}}
     <article class="nd-article">
-        <img class="nd-article__img" src="{{ $newsImage }}" alt="{{ e($newsTitle) }}">
+        <img class="nd-article__img" src="{{ $newsImage }}" alt="{{ e($newsTitle) }}" loading="lazy">
         <h1 class="nd-article__title">{{ $newsTitle }}</h1>
         <div class="nd-article__body">{!! $newsBody !!}</div>
     </article>
@@ -211,13 +255,19 @@
             @php
                 $top_new   = is_array($top_new) ? (object)$top_new : $top_new;
                 $topPhotos = is_array($top_new->photos ?? null) ? (object)$top_new->photos : $top_new->photos;
-                $topImage  = $topPhotos->thumb ?? $topPhotos->original ?? asset('images/placeholder.png');
+                $topImage  = $topPhotos->thumb ?? $topPhotos->original ?? asset('images/placeholder.webp');
                 $topTitle  = $top_new->title ?? '';
                 $topDate   = $top_new->posted_date ?? $top_new->created_at ?? date('Y-m-d');
             @endphp
-            <a class="nd-related-card" href="{{ route('web.news', $top_new->id) }}">
+            @php
+                $relSlug = \Illuminate\Support\Str::slug(\Illuminate\Support\Str::limit($topTitle, 60, ''));
+                $relUrl  = $relSlug
+                    ? route('web.news.slug', ['id' => $top_new->id, 'slug' => $relSlug])
+                    : route('web.news', $top_new->id);
+            @endphp
+            <a class="nd-related-card" href="{{ $relUrl }}">
                 <div class="nd-related-card__thumb">
-                    <img src="{{ $topImage }}" alt="{{ e($topTitle) }}">
+                    <img src="{{ $topImage }}" alt="{{ e($topTitle) }}" loading="lazy">
                 </div>
                 <div class="nd-related-card__info">
                     <div class="nd-related-card__date">

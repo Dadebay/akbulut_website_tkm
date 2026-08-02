@@ -10,7 +10,7 @@
         <div class="row catalog mx-auto col-xl-12 col-xxl-9 col-12 col-lg-10  g-0 "
             style=' background-color: #F2F2F2 '>
             <div class="col-12 col-md-6 col-lg-6 col-sm-6 col-xl-6  col-xs-12">
-                <img src='{{asset('images/catalog.png')}}' alt="" class='p-0 m-0 catalog-image' />
+                <img src='{{asset('images/catalog.webp')}}' alt="" class='p-0 m-0 catalog-image' />
             </div>
             <div class="col-12 col-md-6 col-lg-6 p-4 my-auto col-sm-6 col-xl-6 catalog-text ">
                 <h1 class='text-start'>Индустрия</h1>
@@ -28,7 +28,7 @@
             style=' background-color: #F2F2F2 '>
 
             <div class="col-12 col-md-6 col-lg-6 col-sm-6   col-xl-6">
-                <img src='{{asset('images/category.png')}}' alt="" class='p-0 m-0 catalog-image' />
+                <img src='{{asset('images/category.webp')}}' alt="" class='p-0 m-0 catalog-image' />
             </div>
             <div class="col-12 col-md-6 text-end col-sm-6 p-4  col-lg-6 col-xl-6 catalog-text my-auto  ">
                 <h1 class=''>Индустрия</h1>

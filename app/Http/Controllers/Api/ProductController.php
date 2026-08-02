@@ -17,6 +17,7 @@ class ProductController extends Controller
     {
         $category_id = null;
         $categoryIds = collect();
+        $searchQuery = trim($request->get('q', ''));
 
         if ($request->has('category_id')) {
 
@@ -36,12 +37,21 @@ class ProductController extends Controller
             }
         }
 
-        // return response()->json(count($categoryIds));
-        if (count($categoryIds) > 0) {
-            $products = Product::whereIn('category_id', $categoryIds)->paginate(10);
-        } else {
-            $products = Product::orderBy('created_at', 'desc')->paginate(10);
+        $query = count($categoryIds) > 0
+            ? Product::whereIn('category_id', $categoryIds)
+            : Product::orderBy('created_at', 'desc');
+
+        // Optional name search filter
+        if (mb_strlen($searchQuery) >= 2) {
+            $query->where(function ($q) use ($searchQuery) {
+                $q->where('name_tk', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('name_ru', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('name_en', 'LIKE', "%{$searchQuery}%");
+            });
         }
+
+        $perPage = $request->get('per_page', 10);
+        $products = $query->paginate($perPage);
 
         return count($products) ? ProductResource::collection($products) : [];
     }
@@ -57,6 +67,31 @@ class ProductController extends Controller
         }
 
         return new ProductResource($dwdwd);
+    }
+
+    /**
+     * Search products by name across all languages.
+     * GET /api/search?q=vinyl&lang=en
+     */
+    public function search(Request $request)
+    {
+        $query = trim($request->get('q', ''));
+
+        if (mb_strlen($query) < 1) {
+            return response()->json(['data' => []]);
+        }
+
+        try {
+            $products = Product::where(function ($q) use ($query) {
+                $q->where('name_tk', 'LIKE', "%{$query}%")
+                  ->orWhere('name_ru', 'LIKE', "%{$query}%")
+                  ->orWhere('name_en', 'LIKE', "%{$query}%");
+            })->limit(12)->get();
+
+            return ProductResource::collection($products);
+        } catch (\Exception $e) {
+            return response()->json(['data' => [], 'error' => 'Search unavailable'], 200);
+        }
     }
 
 }

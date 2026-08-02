@@ -1,6 +1,9 @@
-<?php 
+<?php
 
-use 
+// Suppress PHP 8.5 deprecated notices about PDO constants
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+
+use
 Illuminate\Contracts\Http\Kernel; use Illuminate\Http\Request; define('LARAVEL_START', microtime(true)); /*
 |-------------------------------------------------------------------------- Check If The Application Is Under Maintenance 
 |--------------------------------------------------------------------------

@@ -28,6 +28,13 @@ yarn-error.log
 /public/files/akbulut_barada_en.pdf
 /public/files/iso.pdf
 /public/files/appendix.pdf
+/public/files/ce.pdf
+
+# Manual backup files created on the server before edits
+*.bak
+*.bak-*
+*.bak2-*
+*.bak_*
 
 # Source maps
 *.map

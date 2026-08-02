@@ -5,7 +5,7 @@
     .contact-section {
         position: relative;
         padding: 80px 0;
-        background: url('{{ asset('images/background.jpg') }}') center center / cover no-repeat;
+        background: url('{{ asset('images/background.webp') }}') center center / cover no-repeat;
         overflow: hidden;
     }
     .contact-section::before {

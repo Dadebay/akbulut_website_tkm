@@ -1,5 +1,24 @@
 @extends('layouts.site')
 
+@section('seo_title'){{ app()->getLocale() === 'ru' ? 'Новости' : (app()->getLocale() === 'tk' ? 'Habarlar' : 'News') }}@endsection
+@section('seo_description'){{ app()->getLocale() === 'ru' ? 'Последние новости ES Ak Bulut — ведущего производителя подвесных потолочных систем в Туркменистане.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut kärhanasynyň iň soňky habarlary. Türkmenistanyň öňdebaryjy potolok önümçilik kärhanasy.' : 'Latest news from ES Ak Bulut — leading suspended ceiling manufacturer in Turkmenistan.') }}@endsection
+@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'новости Акбулут, строительные новости Туркменистан, ES Ak Bulut новости, подвесные потолки новости, строительные материалы Туркменистан, гипсокартон, потолочные системы, производство потолков, строительство Ашхабад, новинки строительных материалов' : (app()->getLocale() === 'tk' ? 'Akbulut habarlary, gurluşyk habarlary Türkmenistan, ES Ak Bulut habarlary, asma potolok habarlary, gurluşyk materiallary Türkmenistan, gipskarton, potolok sistemleri, potolok önümçiligi, gurluşyk Aşgabat' : 'Akbulut news, construction news Turkmenistan, ES Ak Bulut news, suspended ceiling news, building materials Turkmenistan, gypsum board, ceiling systems, ceiling production, construction Ashgabat') }}@endsection
+@section('og_title'){{ app()->getLocale() === 'ru' ? 'Новости — Акбулут' : (app()->getLocale() === 'tk' ? 'Habarlar — Akbulut' : 'News — Akbulut') }}@endsection
+@section('og_description'){{ app()->getLocale() === 'ru' ? 'Актуальные новости ES Ak Bulut, Туркменистан.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut habarlary, Türkmenistan.' : 'Latest news from ES Ak Bulut, Turkmenistan.') }}@endsection
+
+@section('jsonld')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "{{ app()->getLocale() === 'ru' ? 'Главная' : (app()->getLocale() === 'tk' ? 'Baş sahypa' : 'Home') }}", "item": "{{ url('/') }}" },
+    { "@type": "ListItem", "position": 2, "name": "{{ app()->getLocale() === 'ru' ? 'Новости' : (app()->getLocale() === 'tk' ? 'Habarlar' : 'News') }}", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endsection
+
 @section('css')
 <style>
     /* ── News List Page ── */
@@ -176,14 +195,20 @@
             @php
                 $item       = is_array($item) ? (object)$item : $item;
                 $newsPhotos = is_array($item->photos ?? null) ? (object)$item->photos : $item->photos;
-                $newsImage  = $newsPhotos->thumb ?? $newsPhotos->original ?? asset('images/placeholder.png');
+                $newsImage  = $newsPhotos->thumb ?? $newsPhotos->original ?? asset('images/placeholder.webp');
                 $newsTitle  = $item->title ?? '';
                 $newsBody   = $item->body ?? '';
                 $newsDate   = $item->posted_date ?? $item->created_at ?? date('Y-m-d');
             @endphp
-            <a class="nl-card" href="{{ route('web.news', $item->id) }}">
+            @php
+                $newsSlug = \Illuminate\Support\Str::slug(\Illuminate\Support\Str::limit($newsTitle, 60, ''));
+                $newsUrl  = $newsSlug
+                    ? route('web.news.slug', ['id' => $item->id, 'slug' => $newsSlug])
+                    : route('web.news', $item->id);
+            @endphp
+            <a class="nl-card" href="{{ $newsUrl }}">
                 <div class="nl-card__thumb">
-                    <img src="{{ $newsImage }}" alt="{{ e($newsTitle) }}">
+                    <img src="{{ $newsImage }}" alt="{{ e($newsTitle) }}" loading="lazy">
                     <span class="nl-card__date">
                         <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="margin-right:4px;vertical-align:-1px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         {{ date('d.m.Y', strtotime($newsDate)) }}

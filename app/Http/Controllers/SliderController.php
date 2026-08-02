@@ -31,6 +31,10 @@ class SliderController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'slider_image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         //
         $slider = Slider::create([
             'caption_tk' => $request->get('caption_tk'),
@@ -75,6 +79,10 @@ class SliderController extends Controller
      */
     public function update(Request $request, Slider $slider)
     {
+        $request->validate([
+            'slider_image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10240',
+        ]);
+
         //
         $slider->update([
             'caption_tk' => $request->get('caption_tk'),
