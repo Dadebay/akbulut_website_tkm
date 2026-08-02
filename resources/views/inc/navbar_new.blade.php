@@ -37,6 +37,11 @@
       'pattern' => '*/privacy*',
     ],
     [
+      'label' => trans('main.turkmen_gips'),
+      'href' => route('turkmen.gips'),
+      'pattern' => '*/turkmen-gips*',
+    ],
+    [
       'label' => trans('main.contact_us'),
       'href' => route('web.welcome') . '#contact',
       'pattern' => null,
