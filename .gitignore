@@ -49,3 +49,4 @@ yarn-error.log
 
 # Storage
 /storage/logs/*.log
+resources_server_backup/
