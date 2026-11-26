@@ -1,5 +1,25 @@
 @extends('layouts.site')
 
+@section('seo_title'){{ app()->getLocale() === 'ru' ? 'Туркмен Гипс' : (app()->getLocale() === 'tk' ? 'Türkmen Gips' : 'Turkmen Gips') }}@endsection
+@section('seo_description'){{ app()->getLocale() === 'ru' ? 'Новый завод «Туркмен Гипс» — совместный проект ES Ak Bulut и Министерства промышленности Туркменистана. Годовая мощность: 250 000 тонн сухих строительных смесей и 20 миллионов м² гипсокартона.' : (app()->getLocale() === 'tk' ? 'Täze «Türkmen Gips» zawody — ES Ak Bulut bilen Türkmenistanyň Senagat ministrliginiň bilelikdäki taslamasy. Ýyllyk kuwwaty: 250 000 tonna gury gurluşyk garyndysy we 20 million m² gipskarton.' : 'The new Turkmen Gips plant is a joint project by ES Ak Bulut and the Ministry of Industry of Turkmenistan. Annual capacity: 250,000 tons of dry building mixes and 20 million m² of gypsum board.') }}@endsection
+@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'Туркмен Гипс, гипсокартон Туркменистан, сухие строительные смеси, гипс, штукатурка, шпаклёвка, цементная смесь, гипсовая плита, стеновые панели, строительный завод Туркменистан, ES Ak Bulut, производство 2026, строительные материалы, Ашхабад, гипсовый завод, сухая смесь для штукатурки, монтажный гипс, гипсокартонные плиты, перегородки, строительство, облицовка, кладочная смесь, затирка, клей для плитки, шпатлёвка, фасадная штукатурка' : (app()->getLocale() === 'tk' ? 'Türkmen Gips, gipskarton Türkmenistan, gury gurluşyk garyndylary, gips, suwag, şpaklýowka, sement garyndysy, gips plitasy, diwar panelleri, gurluşyk zawody Türkmenistan, ES Ak Bulut, önümçilik 2026, gurluşyk materiallary, Aşgabat, gips zawody, suwag üçin gury garyndy, gurnama gipsi, gipskarton plitalary, bölümler, gurluşyk, örtük, örme garyndysy, çig, kafel ýelimi, şpaklýowka, daşky suwag' : 'Turkmen Gips, gypsum board Turkmenistan, dry construction mixes, gypsum, plaster, filler, cement mix, gypsum tile, wall panels, construction factory Turkmenistan, ES Ak Bulut, production 2026, building materials, Ashgabat, gypsum plant, dry mix plaster, mounting gypsum, plasterboard, partitions, construction, cladding, masonry mix, grout, tile adhesive, putty, facade plaster') }}@endsection
+@section('og_title'){{ app()->getLocale() === 'ru' ? 'Новый завод «Туркмен Гипс»' : (app()->getLocale() === 'tk' ? 'Täze «Türkmen Gips» Zawody' : 'New "Turkmen Gips" Plant') }}@endsection
+@section('og_description'){{ app()->getLocale() === 'ru' ? 'Совместный проект ES Ak Bulut и Министерства промышленности Туркменистана. Открытие в 2026 году.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut we Türkmenistanyň Senagat ministrliginiň bilelikdäki taslamasy. 2026-njy ýylda açylar.' : 'Joint project of ES Ak Bulut and Ministry of Industry of Turkmenistan. Opening in 2026.') }}@endsection
+@section('og_image'){{ asset('images/products/gips-panel.webp') }}@endsection
+
+@section('jsonld')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "{{ app()->getLocale() === 'ru' ? 'Главная' : (app()->getLocale() === 'tk' ? 'Baş sahypa' : 'Home') }}", "item": "{{ url('/') }}" },
+    { "@type": "ListItem", "position": 2, "name": "{{ app()->getLocale() === 'ru' ? 'Завод «Туркмен Гипс»' : (app()->getLocale() === 'tk' ? '«Türkmen Gips» Zawody' : '\"Turkmen Gips\" Plant') }}", "item": "{{ url()->current() }}" }
+  ]
+}
+</script>
+@endsection
+
 @section('css')
 <style>
     :root {
@@ -378,16 +398,16 @@
                     <!-- Carousel Items -->
                     <div class="carousel-inner">
                         <div class="carousel-item active">
-                            <img src="{{ asset('images/new_images/1.webp') }}" alt="Turkmen Gips Plant 1">
+                            <img src="{{ asset('images/factory/plant-1.webp') }}" alt="Turkmen Gips Plant 1" loading="lazy">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('images/new_images/2.webp') }}" alt="Turkmen Gips Plant 2">
+                            <img src="{{ asset('images/factory/plant-2.webp') }}" alt="Turkmen Gips Plant 2" loading="lazy">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('images/new_images/3.webp') }}" alt="Turkmen Gips Plant 3">
+                            <img src="{{ asset('images/factory/plant-3.webp') }}" alt="Turkmen Gips Plant 3" loading="lazy">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('images/new_images/4.webp') }}" alt="Turkmen Gips Plant 4">
+                            <img src="{{ asset('images/factory/plant-4.webp') }}" alt="Turkmen Gips Plant 4" loading="lazy">
                         </div>
                     </div>
 
@@ -425,18 +445,18 @@
             <!-- Russian Content -->
             <div id="tab-ru" class="tab-content {{ LaravelLocalization::getCurrentLocale() == 'ru' ? 'active' : '' }}">
                 <div class="info-box">
-                    <h2 class="info-title">НОВЫЙ ЗАВОД "ТУРКМЕН ГИПС"</h2>
-                    <p class="info-subtitle">СОВМЕСТНЫЙ ПРОЕКТ ХО "АК БУЛУТ" И МИНИСТЕРСТВА ПРОМЫШЛЕННОСТИ И СТРОИТЕЛЬНОГО ПРОИЗВОДСТВА ТУРКМЕНИСТАНА.</p>
+                    <h2 class="info-title">{{ trans('main.turkmen_gips_title', [], 'ru') }}</h2>
+                    <p class="info-subtitle">{{ trans('main.turkmen_gips_subtitle', [], 'ru') }}</p>
                     
-                    <h3 class="info-title" style="font-size: 2rem; margin-top: 40px;">ПРОИЗВОДСТВЕННАЯ МОЩНОСТЬ В ГОД</h3>
+                    <h3 class="info-title" style="font-size: 2rem; margin-top: 40px;">{{ trans('main.turkmen_gips_capacity', [], 'ru') }}</h3>
                     <ul class="capacity-list">
-                        <li class="capacity-item">250 000 тонн сухих строительных смесей</li>
-                        <li class="capacity-item">20 миллионов квадратных метров гипсокартона</li>
+                        <li class="capacity-item">{{ trans('main.turkmen_gips_capacity_1', [], 'ru') }}</li>
+                        <li class="capacity-item">{{ trans('main.turkmen_gips_capacity_2', [], 'ru') }}</li>
                     </ul>
                     
                     <div class="highlight-badges">
-                        <p class="highlight-text">НОВЕЙШЕЕ ЕВРОПЕЙСКОЕ ОБОРУДОВАНИЕ И ТЕХНОЛОГИИ</p>
-                        <p class="highlight-text">ОТКРЫТИЕ В 2026 ГОДУ.</p>
+                        <p class="highlight-text">{{ trans('main.turkmen_gips_equipment', [], 'ru') }}</p>
+                        <p class="highlight-text">{{ trans('main.turkmen_gips_opening', [], 'ru') }}</p>
                     </div>
                 </div>
             </div>
@@ -444,18 +464,18 @@
             <!-- English Content -->
             <div id="tab-en" class="tab-content {{ LaravelLocalization::getCurrentLocale() == 'en' ? 'active' : '' }}">
                 <div class="info-box">
-                    <h2 class="info-title">NEW "TURKMEN GIPS" PLANT</h2>
-                    <p class="info-subtitle">A JOINT PROJECT OF ES "AK BULUT" AND THE MINISTRY OF INDUSTRY AND CONSTRUCTION PRODUCTION OF TURKMENISTAN.</p>
+                    <h2 class="info-title">{{ trans('main.turkmen_gips_title', [], 'en') }}</h2>
+                    <p class="info-subtitle">{{ trans('main.turkmen_gips_subtitle', [], 'en') }}</p>
                     
-                    <h3 class="info-title" style="font-size: 2rem; margin-top: 40px;">ANNUAL PRODUCTION CAPACITY</h3>
+                    <h3 class="info-title" style="font-size: 2rem; margin-top: 40px;">{{ trans('main.turkmen_gips_capacity', [], 'en') }}</h3>
                     <ul class="capacity-list">
-                        <li class="capacity-item">250,000 tons of dry construction mixes</li>
-                        <li class="capacity-item">20 million square meters of gypsum board</li>
+                        <li class="capacity-item">{{ trans('main.turkmen_gips_capacity_1', [], 'en') }}</li>
+                        <li class="capacity-item">{{ trans('main.turkmen_gips_capacity_2', [], 'en') }}</li>
                     </ul>
                     
                     <div class="highlight-badges">
-                        <p class="highlight-text">LATEST EUROPEAN EQUIPMENT AND TECHNOLOGY</p>
-                        <p class="highlight-text">OPENING IN 2026.</p>
+                        <p class="highlight-text">{{ trans('main.turkmen_gips_equipment', [], 'en') }}</p>
+                        <p class="highlight-text">{{ trans('main.turkmen_gips_opening', [], 'en') }}</p>
                     </div>
                 </div>
             </div>
@@ -463,18 +483,18 @@
             <!-- Turkmen Content -->
             <div id="tab-tk" class="tab-content {{ LaravelLocalization::getCurrentLocale() == 'tk' ? 'active' : '' }}">
                 <div class="info-box">
-                    <h2 class="info-title">TÄZE "TÜRKMEN GIPS" ZAWODY</h2>
-                    <p class="info-subtitle">"AK BULUT" HJ WE TÜRKMENISTANYŇ SENAGAT WE GURLUŞYK ÖNÜMÇILIGI MINISTRLIGINIŇ BILELIKDE DÖREDILEN KÄRHANASY.</p>
+                    <h2 class="info-title">{{ trans('main.turkmen_gips_title', [], 'tk') }}</h2>
+                    <p class="info-subtitle">{{ trans('main.turkmen_gips_subtitle', [], 'tk') }}</p>
                     
-                    <h3 class="info-title" style="font-size: 2rem; margin-top: 40px;">ÝYLLYK ÖNDÜRIŞ KUWWATLYLYGY</h3>
+                    <h3 class="info-title" style="font-size: 2rem; margin-top: 40px;">{{ trans('main.turkmen_gips_capacity', [], 'tk') }}</h3>
                     <ul class="capacity-list">
-                        <li class="capacity-item">250,000 tonna gury gurluşyk garyndylary</li>
-                        <li class="capacity-item">20 million inedördül metr gipsokarton</li>
+                        <li class="capacity-item">{{ trans('main.turkmen_gips_capacity_1', [], 'tk') }}</li>
+                        <li class="capacity-item">{{ trans('main.turkmen_gips_capacity_2', [], 'tk') }}</li>
                     </ul>
                     
                     <div class="highlight-badges">
-                        <p class="highlight-text">IŇ TÄZE ÝEWROPA ENJAMLARY WE TEHNOLOGIÝASY.</p>
-                        <p class="highlight-text">2026-njy ÝYLDA AÇYLÝAR.</p>
+                        <p class="highlight-text">{{ trans('main.turkmen_gips_equipment', [], 'tk') }}</p>
+                        <p class="highlight-text">{{ trans('main.turkmen_gips_opening', [], 'tk') }}</p>
                     </div>
                 </div>
             </div>

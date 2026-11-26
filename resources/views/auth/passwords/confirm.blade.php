@@ -1,44 +1,22 @@
 <x-laravel-ui-adminlte::adminlte-layout>
+    <x-auth.partials.shell :title="__('auth.confirm_password_message')">
+        <form method="post" action="{{ route('password.confirm') }}">
+            @csrf
 
-    <body class="hold-transition login-page">
-        <div class="login-box">
-            <div class="login-logo">
-                <a href="{{ url('/home') }}"><b>{{ config('app.name') }}</b></a>
+            <div class="login-field @error('password') is-invalid @enderror">
+                <input type="password" name="password" placeholder="{{ __('auth.password') }}" required
+                    autocomplete="current-password" class="form-control @error('password') is-invalid @enderror">
+                <span class="fas fa-lock field-icon"></span>
+                @error('password')
+                    <span class="error invalid-feedback">{{ $message }}</span>
+                @enderror
             </div>
 
-            <div class="card">
-                <div class="card-body login-card-body">
-                    <p class="login-box-msg">Please confirm your password before continuing.</p>
+            <button type="submit" class="btn btn-primary btn-login">{{ __('auth.confirm_password_button') }}</button>
+        </form>
 
-                    <form method="POST" action="{{ route('password.confirm') }}">
-                        @csrf
-
-                        <div class="input-group mb-3">
-                            <input type="password" name="password" class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" placeholder="Password" required autocomplete="current-password">
-                            <div class="input-group-append">
-                                <div class="input-group-text"><span class="fas fa-lock"></span></div>
-                            </div>
-                            @if ($errors->has('password'))
-                            <span class="error invalid-feedback">{{ $errors->first('password') }}</span>
-                            @endif
-                        </div>
-
-
-                        <div class="row">
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary btn-block">Confirm Password</button>
-                            </div>
-                            <!-- /.col -->
-                        </div>
-                    </form>
-
-                    <p class="mt-3 mb-1">
-                        <a href="{{ route('password.request') }}">Forgot Your Password?</a>
-                    </p>
-                </div>
-                <!-- /.login-card-body -->
-            </div>
-
-        </div>
-    </body>
+        <x-slot:links>
+            <a href="{{ route('password.request') }}">{{ __('auth.forgot_password') }}</a>
+        </x-slot:links>
+    </x-auth.partials.shell>
 </x-laravel-ui-adminlte::adminlte-layout>

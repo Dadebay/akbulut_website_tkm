@@ -48,6 +48,7 @@ class Slider extends Model implements HasMedia
             //     ->nonQueued();
 
             $this->addMediaConversion('thumb')
+                ->format('webp')
                 ->width(367)->height(367)
                 ->optimize()
                 ->sharpen(5)
@@ -55,6 +56,7 @@ class Slider extends Model implements HasMedia
                 ->performOnCollections('home_sliders');
 
             $this->addMediaConversion('card')
+                ->format('webp')
                 ->width(1200)->height(800*0.7)
                 ->sharpen(5)
                 // ->crop('crop-center',1200,800*0.7)
@@ -69,7 +71,7 @@ class Slider extends Model implements HasMedia
 
     public function getSliderCardImage()
     {
-        return !is_null($this->getFirstMedia('home_sliders')) ? $this->getFirstMedia('home_sliders')->getUrl('card') : asset('images/profile.png');
+        return !is_null($this->getFirstMedia('home_sliders')) ? $this->getFirstMedia('home_sliders')->getUrl('card') : asset('images/placeholders/profile.webp');
     }
 
     public function getDescTranslationAttr($locale)

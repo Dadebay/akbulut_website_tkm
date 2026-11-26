@@ -1,53 +1,22 @@
 <x-laravel-ui-adminlte::adminlte-layout>
+    <x-auth.partials.shell :title="__('auth.forgot_password_message')">
+        <form method="post" action="{{ route('password.email') }}">
+            @csrf
 
-    <body class="hold-transition login-page">
-        <div class="login-box">
-            <div class="login-logo">
-                <a href="{{ url('/home') }}"><b>{{ config('app.name') }}</b></a>
+            <div class="login-field @error('email') is-invalid @enderror">
+                <input type="email" name="email" value="{{ old('email') }}" placeholder="{{ __('auth.email') }}"
+                    class="form-control @error('email') is-invalid @enderror">
+                <span class="fas fa-envelope field-icon"></span>
+                @error('email')
+                    <span class="error invalid-feedback">{{ $message }}</span>
+                @enderror
             </div>
 
-            <!-- /.login-logo -->
-            <div class="card">
-                <div class="card-body login-card-body">
-                    <p class="login-box-msg">You forgot your password? Here you can easily retrieve a new password.</p>
+            <button type="submit" class="btn btn-primary btn-login">{{ __('auth.send_reset_link') }}</button>
+        </form>
 
-                    @if (session('status'))
-                    <div class="alert alert-success">
-                        {{ session('status') }}
-                    </div>
-                    @endif
-
-                    <form action="{{ route('password.email') }}" method="post">
-                        @csrf
-
-                        <div class="input-group mb-3">
-                            <input type="email" name="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" placeholder="Email">
-                            <div class="input-group-append">
-                                <div class="input-group-text"><span class="fas fa-envelope"></span></div>
-                            </div>
-                            @if ($errors->has('email'))
-                            <span class="error invalid-feedback">{{ $errors->first('email') }}</span>
-                            @endif
-                        </div>
-
-                        <div class="row">
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary btn-block">Send Password Reset Link</button>
-                            </div>
-                            <!-- /.col -->
-                        </div>
-                    </form>
-
-                    <p class="mt-3 mb-1">
-                        <a href="{{ route("login") }}">Login</a>
-                    </p>
-                    <p class="mb-0">
-                        <a href="{{ route("register") }}" class="text-center">Register a new membership</a>
-                    </p>
-                </div>
-                <!-- /.login-card-body -->
-            </div>
-        </div>
-        <!-- /.login-box -->
-    </body>
+        <x-slot:links>
+            <a href="{{ route('login') }}">{{ __('auth.back_to_login') }}</a>
+        </x-slot:links>
+    </x-auth.partials.shell>
 </x-laravel-ui-adminlte::adminlte-layout>

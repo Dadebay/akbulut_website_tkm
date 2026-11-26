@@ -33,6 +33,7 @@ class Gallery extends Model implements HasMedia
     {
         try {
             $this->addMediaConversion('thumb')
+                ->format('webp')
                 ->width(400)->height(400)
                 ->sharpen(5)
 
@@ -40,6 +41,7 @@ class Gallery extends Model implements HasMedia
                 ->performOnCollections('galleries');
 
             $this->addMediaConversion('card')
+                ->format('webp')
                 ->width(1500)->height(1500)
                 ->sharpen(5)
 
@@ -55,11 +57,11 @@ class Gallery extends Model implements HasMedia
 
     public function getGalleryThumbImage()
     {
-        return !is_null($this->getFirstMedia('galleries')) ? $this->getFirstMedia('galleries')->getUrl('thumb') : asset('images/profile.png');
+        return !is_null($this->getFirstMedia('galleries')) ? $this->getFirstMedia('galleries')->getUrl('thumb') : asset('images/placeholders/profile.webp');
     }
     public function getGalleryCardImage()
     {
-        return !is_null($this->getFirstMedia('galleries')) ? $this->getFirstMedia('galleries')->getUrl('card') : asset('images/profile.png');
+        return !is_null($this->getFirstMedia('galleries')) ? $this->getFirstMedia('galleries')->getUrl('card') : asset('images/placeholders/profile.webp');
     }
 
 

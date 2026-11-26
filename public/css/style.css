@@ -35,7 +35,7 @@
 
 html, body{
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
         font-family:"Gilroy","Roboto",sans-serif;
     font-weight:normal;
     font-style:normal
@@ -183,9 +183,8 @@ nav {
     text-decoration: none;
 }
 .sn-logo img {
-    height: 80px;
+    height: 86px;
     width: auto;
-    min-width: 180px;
     object-fit: contain;
     object-position: left center;
 }
@@ -532,7 +531,7 @@ nav {
     
     height: max-content !important;
     min-width: 100%;
-    background-image: url(../images/down.svg);
+    background-image: url(../images/icons/arrow-down.svg);
 }
 
 
@@ -608,14 +607,10 @@ nav {
 }
 .ft-logo-wrap {
     display: inline-block;
-    background: #fff;
-    border-radius: 14px;
-    padding: 8px 14px;
     margin-bottom: 16px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
 }
 .ft-logo {
-    height: 44px;
+    height: 76px;
     width: auto;
     display: block;
 }
@@ -632,14 +627,50 @@ nav {
     flex-wrap: wrap;
 }
 .ft-app-btn img {
-    height: 38px;
-    width: auto;
-    opacity: 0.9;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
 }
 .ft-app-btn:hover img {
-    opacity: 1;
-    transform: translateY(-2px);
+    transform: scale(1.03);
+}
+.ft-app-btn--bordered {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 135px;
+    height: 40px;
+    background: #000;
+    border: 0;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+.ft-app-btn--bordered:hover {
+    opacity: 0.9;
+}
+.ft-app-btn--apple img {
+    width: calc(100% - 8px);
+    height: auto;
+    margin-left: 8px;
+}
+.ft-app-btn--google {
+    width: 120px;
+    border: 0;
+}
+.ft-app-btn--bordered {
+    display: inline-flex;
+    align-items: center;
+    border: 0;
+    border-radius: 10px;
+    padding: 3px 8px;
+    transition: border-color 0.2s ease;
+}
+.ft-app-btn--bordered:hover {
+    opacity: 0.9;
 }
 .ft-heading {
     font-size: 11px;
@@ -692,14 +723,35 @@ nav {
     transform: none;
     text-decoration: underline;
 }
+.ft-contact li > span > a.ft-location-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255,255,255,0.55);
+    text-underline-offset: 3px;
+}
+.ft-contact li > span > a.ft-location-link:hover {
+    color: #fff;
+    text-decoration-color: #fff;
+}
 .ft-contact li {
     display: flex;
     align-items: flex-start;
     gap: 10px;
 }
-.ft-contact li svg {
+.ft-contact li .ft-ico {
     flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    color: rgba(255,255,255,0.65);
+}
+.ft-contact li .hgi-stroke {
+    flex-shrink: 0;
+    width: 16px;
     margin-top: 2px;
+    font-size: 16px;
+    line-height: 1;
+    color: rgba(255,255,255,0.65);
 }
 .ft-contact li span {
     font-size: 14px;
@@ -1011,7 +1063,7 @@ nav {
 }
 
 .contact {
-    background-image: linear-gradient(#052d57e5, #052a52a0), url("../images/04.png");
+    background-image: linear-gradient(#052d57e5, #052a52a0), url("../images/banners/interior.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1131,7 +1183,7 @@ input[type=number] {
  
   .contact_us {
     width: 100%;
-    background-image: linear-gradient(#052d57e5, #052a52a0), url("../images/04.png");
+    background-image: linear-gradient(#052d57e5, #052a52a0), url("../images/banners/interior.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

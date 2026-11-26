@@ -2,7 +2,7 @@
 
 return [
     'kenar' => 'Ýan profil',
-    'metal_dubel'=>'Metal dubel',
+    'metal_dubel'=>'Metal dübel',
     'asgy_sim'=>'Asgy sim',
     'gosha'=>'Goşa ýaý',
     

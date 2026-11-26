@@ -48,13 +48,20 @@ class ContactController extends Controller
         $recipients = [
             env('CONTACT_MAIL_1', 'info.akbulut.es@gmail.com'),
             env('CONTACT_MAIL_2', 'dadebaygurbanow333@gmail.com'),
+            env('CONTACT_MAIL_3', 'globalakbulut@gmail.com'),
         ];
 
         foreach ($recipients as $recipient) {
-            Mail::raw($mailBody, function ($message) use ($recipient, $subject, $name) {
-                $message->to($recipient)
-                        ->subject($subject);
-            });
+            try {
+                Mail::raw($mailBody, function ($message) use ($recipient, $subject, $name) {
+                    $message->to($recipient)
+                            ->subject($subject);
+                });
+            } catch (\Throwable $e) {
+                // Bir alicinin maili patlarsa (ör. mail sunucu hatasi) digerlerine
+                // gönderimi engellemesin - önceden tüm dongu burada duruyordu.
+                \Log::error("Feedback maili gonderilemedi ({$recipient}): " . $e->getMessage());
+            }
         }
 
         return response()->json(['msg' => 'feedback created', 'feedback' => $feedback], 201);

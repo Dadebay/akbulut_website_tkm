@@ -14,6 +14,7 @@
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.2",
         "mcamara/laravel-localization": "^1.8",
+        "phpoffice/phpspreadsheet": "^5.9",
         "spatie/laravel-medialibrary": "^10.12",
         "spatie/laravel-translatable": "^6.5",
         "unisharp/laravel-filemanager": "^2.6"

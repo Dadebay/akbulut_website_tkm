@@ -1,98 +1,48 @@
 @extends('layouts.app')
 
+@section('page_title', 'Slider goş')
+
 @section('content')
-<section class="content-header">
-
-  </section>
     <div class="container-fluid">
-        <section class="content-header">
-            <div class="container-fluid">
-              <div class="row mb-2">
-                <div class="col-sm-6">
-                  <h4>Slider goş</h4>
-                </div>
-                <div class="col-sm-6">
-                  <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}">Esasy Sahypa</a></li>
-                    <li class="breadcrumb-item active">Slider goş</li>
-                  </ol>
-                </div>
-              </div>
-            </div><!-- /.container-fluid -->
-          </section>
+        <x-admin.partials.page-header title="Slider goş" :breadcrumbs="[
+            ['label' => 'Esasy Sahypa', 'url' => route('home')],
+            ['label' => 'Sliders', 'url' => route('sliders.index')],
+            ['label' => 'Goş'],
+        ]" />
 
-
-          <div class="col-md-6">
-            <!-- general form elements -->
-            <div class="card card-primary">
-              <div class="card-header">
-                <h4 class="card-title">täze Slider</h4>
-              </div>
-              <!-- /.card-header -->
-              <!-- form start -->
-              <form role="form" method="post" action="{{ route('sliders.store') }}" enctype="multipart/form-data">
+        <div class="form-card-wrap">
+            <div class="card">
+                <form method="post" action="{{ route('sliders.store') }}" enctype="multipart/form-data">
                     @csrf
-                <div class="card-body">
+                    <div class="card-body">
+                        <x-admin.partials.lang-tabs :locales="['tk' => 'TM', 'ru' => 'RU', 'en' => 'EN']">
+                            @foreach(['tk' => 'türkmençe', 'ru' => 'rusça', 'en' => 'iňlisçe'] as $code => $label)
+                                <div class="lang-tab-panel {{ $code === 'tk' ? 'active' : '' }}" data-lang-panel="{{ $code }}">
+                                    <div class="form-group">
+                                        <label for="caption-{{ $code }}">Sözbaşy ({{ $label }})</label>
+                                        <input type="text" name="caption_{{ $code }}" id="caption-{{ $code }}"
+                                            class="form-control" value="{{ old('caption_' . $code) }}"
+                                            @if($code === 'tk') required @endif autocomplete="off">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="desc-{{ $code }}">Beýany ({{ $label }})</label>
+                                        <input type="text" name="desc_{{ $code }}" id="desc-{{ $code }}"
+                                            class="form-control" value="{{ old('desc_' . $code) }}"
+                                            @if($code === 'tk') required @endif autocomplete="off">
+                                    </div>
+                                </div>
+                            @endforeach
+                        </x-admin.partials.lang-tabs>
 
-                        @foreach ($errors->all() as $error)
-                            <div>{{ $error }}</div>
-                        @endforeach   
+                        <x-admin.partials.image-upload name="slider_image" label="Surat" />
+                    </div>
 
-                <div class="form-group">
-                  <label for="caption">Caption tk:</label>
-                  <input type="text" name="caption_tk" id="caption" class="form-control" placeholder="enter caption.." required>
-                </div>
-                
-                  <div class="form-group">
-                  <label for="caption">description text tk:</label>
-                  <input type="text" name="desc_tk" id="caption" class="form-control" placeholder="enter description for slider.." required>
-                </div>
-                
-                <hr>
-                
-                    <div class="form-group">
-                  <label for="caption">Caption ru:</label>
-                  <input type="text" name="caption_ru" id="caption" class="form-control" placeholder="caption gir turkmence.." required>
-                </div>
-                
-                  <div class="form-group">
-                  <label for="caption">description text ru:</label>
-                  <input type="text" name="desc_ru" id="caption" class="form-control" placeholder="enter description for slider in russian.." required>
-                </div>
-                
-                <hr>
-                
-                    <div class="form-group">
-                  <label for="caption">Caption en:</label>
-                  <input type="text" name="caption_en" id="caption" class="form-control" placeholder="enter caption english.." required>
-                </div>
-                
-                  <div class="form-group">
-                  <label for="caption">description text en:</label>
-                  <input type="text" name="desc_en" id="caption" class="form-control" placeholder="enter description for slider in english.." required>
-                </div>
-                
-                <hr>
-
-
-                <div class="form-group">
-                  <label for="parent_id">Image:</label>
-                  <input type="file" name="slider_image" class="form-control" id="slider_image">
-                </div>
-                </div>
-                <!-- /.card-body -->
-
-                <div class="card-footer">
-                  <button type="submit" class="btn btn-primary">Submit</button>
-                </div>
-              </form>
+                    <div class="form-sticky-footer">
+                        <a href="{{ route('sliders.index') }}" class="btn btn-ghost">Yza</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Ýatda sakla</button>
+                    </div>
+                </form>
             </div>
-            <!-- /.card -->
-          </div>
-
-
-
-
-
+        </div>
     </div>
 @endsection

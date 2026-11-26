@@ -24,7 +24,7 @@ class News extends Model implements HasMedia
         $this->addMediaCollection('news')
             ->useDisk('news')
             ->acceptsFile(function (File $file) {
-                return in_array($file->mimeType, ['image/jpeg', 'image/png', 'image/svg']);
+                return in_array($file->mimeType, ['image/jpeg', 'image/png', 'image/svg', 'image/webp']);
             });
     }
 
@@ -32,12 +32,14 @@ class News extends Model implements HasMedia
     {
         try {
             $this->addMediaConversion('thumb')
+                ->format('webp')
                 ->width(400)->height(400)
                 ->sharpen(5)
                 ->optimize()
                 ->performOnCollections('news');
 
             $this->addMediaConversion('card')
+                ->format('webp')
                 ->width(1200)->height(1200 * (1 / 2))
                 ->sharpen(5)
                 ->optimize()

@@ -1,120 +1,89 @@
 @extends('layouts.app')
 
+@section('page_title', 'Täze önüm goş')
+
 @section('content')
-<section class="content-header">
-
-  </section>
     <div class="container-fluid">
-        <section class="content-header">
-            <div class="container-fluid">
-              <div class="row mb-2">
-                <div class="col-sm-12">
-                  <h4>create product</h4>
-                </div>
-                <div class="col-sm-12">
-                  <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}">Esasy Sahypa</a></li>
-                    <li class="breadcrumb-item active">create product</li>
-                  </ol>
-                </div>
-              </div>
-            </div><!-- /.container-fluid -->
-          </section>
+        <x-admin.partials.page-header title="Täze önüm goş" :breadcrumbs="[
+            ['label' => 'Esasy Sahypa', 'url' => route('home')],
+            ['label' => 'Harytlar', 'url' => route('products.index')],
+            ['label' => 'Goş'],
+        ]" />
 
-
-          <div class="col-md-12">
-            <!-- general form elements -->
-            <div class="card card-primary">
-              <div class="card-header">
-                <h4 class="card-title">new product</h4>
-              </div>
-              <!-- /.card-header -->
-              <!-- form start -->
-              <form role="form" method="post" action="{{ route('products.store') }}" enctype="multipart/form-data"
-               novalidate>
-
+        <div class="form-card-wrap form-card-wide">
+            <div class="card">
+                <form method="post" action="{{ route('products.store') }}" enctype="multipart/form-data" novalidate>
                     @csrf
-                <div class="card-body">
+                    <div class="card-body">
+                        <x-admin.partials.lang-tabs :locales="['tk' => 'TM', 'ru' => 'RU', 'en' => 'EN']">
+                            @foreach(['tk' => 'türkmençe', 'ru' => 'rusça', 'en' => 'iňlisçe'] as $code => $label)
+                                <div class="lang-tab-panel {{ $code === 'tk' ? 'active' : '' }}" data-lang-panel="{{ $code }}">
+                                    <div class="form-group">
+                                        <label for="name-{{ $code }}">Ady ({{ $label }})</label>
+                                        <input type="text" id="name-{{ $code }}"
+                                            class="form-control {{ $errors->has('name_' . $code) ? 'is-invalid' : '' }}"
+                                            name="name_{{ $code }}" value="{{ old('name_' . $code) }}"
+                                            @if($code === 'tk') required @endif autocomplete="off">
+                                        @error('name_' . $code)
+                                            <span class="invalid-feedback">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            @endforeach
+                        </x-admin.partials.lang-tabs>
 
-                        @foreach ($errors->all() as $error)
+                        <div class="form-group">
+                            <label for="category_id">Kategoriýa</label>
+                            <select class="form-control" name="category_id" id="category_id">
+                                <option value="">Kategoriýa saýlaň...</option>
+                                @foreach ($children_categories as $item)
+                                    <option value="{{ $item->id }}">{{ $item->name_tk }}</option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                            <div>{{ $error }}</div>
-
+                        @foreach(['tk' => 'Türkmençe', 'ru' => 'Rusça', 'en' => 'Iňlisçe'] as $code => $label)
+                            <div class="form-group">
+                                <label for="generalinfo-{{ $code }}">Umumy maglumat ({{ $label }})</label>
+                                <textarea id="generalinfo-{{ $code }}"
+                                    class="form-control {{ $errors->has('general_info_' . $code) ? 'is-invalid' : '' }}"
+                                    name="general_info_{{ $code }}" autocomplete="off">{{ old('general_info_' . $code) }}</textarea>
+                            </div>
                         @endforeach
 
-                        @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                            <div class="form-group">
-                                <label for="name-{{ $localeCode }}">{{ $properties['native'] }} Name:</label>        
-                                <input type="text" id="name-{{$localeCode}}" 
-                                class="form-control {{ $errors->has('name_.' . $localeCode) ? ' is-invalid' : '' }}" 
-                                name="name_{{ $localeCode }}" 
-                                required autocomplete="off"/>
-                            
-                                    <span class="invalid-feedback" role="alert"><strong>Adyny hökman girizmeli</strong></span>
+                        <hr class="my-2">
+                        <h6 class="text-muted">Haryt jikme-jiklikleri</h6>
+
+                        @foreach(['tk' => 'Türkmençe', 'ru' => 'Rusça', 'en' => 'Iňlisçe'] as $code => $label)
+                            <div class="form-group mt-3">
+                                <label for="bodypart-{{ $code }}">Jikme-jiklikler ({{ $label }})</label>
+                                <textarea id="bodypart-{{ $code }}"
+                                    class="form-control {{ $errors->has('body_' . $code) ? 'is-invalid' : '' }}"
+                                    name="body_{{ $code }}" autocomplete="off">{{ old('body_' . $code) }}</textarea>
                             </div>
                         @endforeach
 
                         <div class="form-group">
-                            <label for="category_id">Category</label>
-                            <select class="form-control" name="category_id" id="category_id">
-                                <option value="" selected>Select category...</option>
-                                @foreach ($children_categories as $item)
-                                    <option value="{{$item->id}}">{{$item->name_tk}}</option>
-                                @endforeach
-                            </select>
-                        </div>      
-                        
-                    @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+                            <label for="images">Haryt suratlary</label>
+                            <div id="image_picker" class="row"></div>
+                        </div>
+
+                        <hr class="my-2">
+                        <h6 class="text-muted">Haryt slaýdlary</h6>
+
                         <div class="form-group">
-                            <label for="name-{{ $localeCode }}">{{ $properties['native'] }} general_info</label>        
-                            <textarea id="generalinfo-{{$localeCode}}" 
-                            class="form-control {{ $errors->has('general_info_.' . $localeCode) ? ' is-invalid' : '' }}" 
-                            name="general_info_{{ $localeCode }}" 
-                            value="{{ old('general_info_.' . $localeCode) }}" 
-                            required autocomplete="off">{{ old('general_info_.' . $localeCode) }}</textarea>
-                        
-                                <span class="invalid-feedback" role="alert"><strong>Adyny hökman girizmeli</strong></span>
-                        </div>
-                    @endforeach
-
-                    <hr class="my-2">
-                    <h6 class="text-muted">Product Detaylar</h6>
-
-                    @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                        <div class="form-group mt-3">
-                            <label for="name-{{ $localeCode }}">{{ $properties['native'] }} detaylar</label>
-                            <textarea id="bodypart-{{$localeCode}}" class="form-control {{ $errors->has('body.' . $localeCode) ? ' is-invalid' : '' }}" name="body_{{ $localeCode }}" value="{{ old('body_.' . $localeCode) }}" required autocomplete="off">{{ old('body_.' . $localeCode) }}</textarea>
-                        </div>
-                    @endforeach
-
-                    <div class="form-group">
-                        <label for="images">Product Images:</label>        
-                        <div id="image_picker" class="row">
-
+                            <label for="images">Slaýd suratlary</label>
+                            <div id="image_picker_sliders" class="row"></div>
                         </div>
                     </div>
 
-                    <hr class="my-2">
-                    <h6 class="text-muted">Product Sliders</h6>
-
-                    <div class="form-group">
-                        <label for="images">Product Sliders:</label>        
-                        {{-- <input type="file" class="form-control" name="product_sliders[]" multiple/> --}}
-                        <div id="image_picker_sliders" class="row">
-
-                        </div>
+                    <div class="form-sticky-footer">
+                        <a href="{{ route('products.index') }}" class="btn btn-ghost">Yza</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Ýatda sakla</button>
                     </div>
-                </div>
-                <!-- /.card-body -->
-
-                <div class="card-footer">
-                  <button type="submit" class="btn btn-primary">Save</button>
-                </div>
-                
-              </form>
+                </form>
             </div>
-            <!-- /.card -->
-          </div>
+        </div>
     </div>
 @endsection
 
@@ -124,7 +93,7 @@
 
 <script src="{{asset('js/ckeditor.js')}}"></script>
 
-<script type="text/javascript">   
+<script type="text/javascript">
 
 
 $(document).ready(function (params) {
@@ -140,7 +109,7 @@ $("#image_picker_sliders").spartanMultiImagePicker({
     dropFileLabel : "Drop Here",
 
 });
-    
+
 });
 
 
@@ -148,12 +117,9 @@ class MyUploadAdapter {
     // ...
 
     constructor( loader ) {
-        // The file loader instance to use during the upload. It sounds scary but do not
-        // worry — the loader will be passed into the adapter later on in this guide.
         this.loader = loader;
     }
 
-    // Starts the upload process.
     upload() {
         return this.loader.file
             .then( file => new Promise( ( resolve, reject ) => {
@@ -163,7 +129,6 @@ class MyUploadAdapter {
             } ) );
     }
 
-    // Aborts the upload process.
     abort() {
         if ( this.xhr ) {
             this.xhr.abort();
@@ -173,10 +138,6 @@ class MyUploadAdapter {
     _initRequest() {
         const xhr = this.xhr = new XMLHttpRequest();
 
-        // Note that your request may look different. It is up to you and your editor
-        // integration to choose the right communication channel. This example uses
-        // a POST request with JSON as a data structure but your configuration
-        // could be different.
         xhr.open( 'POST', '{{ route('ckeditor.upload') }}', true );
 
         xhr.setRequestHeader('x-csrf-token',  '{{ csrf_token() }}');
@@ -184,7 +145,6 @@ class MyUploadAdapter {
         xhr.responseType = 'json';
     }
 
-    // Initializes XMLHttpRequest listeners.
     _initListeners( resolve, reject, file ) {
         const xhr = this.xhr;
         const loader = this.loader;
@@ -195,28 +155,15 @@ class MyUploadAdapter {
         xhr.addEventListener( 'load', () => {
             const response = xhr.response;
 
-            // This example assumes the XHR server's "response" object will come with
-            // an "error" which has its own "message" that can be passed to reject()
-            // in the upload promise.
-            //
-            // Your integration may handle upload errors in a different way so make sure
-            // it is done properly. The reject() function must be called when the upload fails.
             if ( !response || response.error ) {
                 return reject( response && response.error ? response.error.message : genericErrorText );
             }
 
-            // If the upload is successful, resolve the upload promise with an object containing
-            // at least the "default" URL, pointing to the image on the server.
-            // This URL will be used to display the image in the content. Learn more in the
-            // UploadAdapter#upload documentation.
             resolve( {
                 default: response.url
             } );
         } );
 
-        // Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded
-        // properties which are used e.g. to display the upload progress bar in the editor
-        // user interface.
         if ( xhr.upload ) {
             xhr.upload.addEventListener( 'progress', evt => {
                 if ( evt.lengthComputable ) {
@@ -228,17 +175,10 @@ class MyUploadAdapter {
     }
 
     _sendRequest( file ) {
-        // Prepare the form data.
         const data = new FormData();
 
         data.append( 'upload', file );
 
-        // Important note: This is the right place to implement security mechanisms
-        // like authentication and CSRF protection. For instance, you can use
-        // XMLHttpRequest.setRequestHeader() to set the request headers containing
-        // the CSRF token generated earlier by your application.
-
-        // Send the request.
         this.xhr.send( data );
     }
 }
@@ -246,7 +186,6 @@ class MyUploadAdapter {
 
 function MyCustomUploadAdapterPlugin( editor ) {
     editor.plugins.get( 'FileRepository' ).createUploadAdapter = ( loader ) => {
-        // Configure the URL to the upload script in your back-end here!
         return new MyUploadAdapter( loader );
     };
 }
@@ -255,7 +194,7 @@ ClassicEditor.create( document.querySelector( '#bodypart-tk' ),{
         extraPlugins: [ MyCustomUploadAdapterPlugin ],
     }).catch( error => {
             console.error( error );
-});                                        
+});
 
         ClassicEditor
         .create( document.querySelector( '#bodypart-ru' ), {
@@ -274,9 +213,9 @@ ClassicEditor
         .create( document.querySelector( '#generalinfo-tk' ), {
         extraPlugins: [ MyCustomUploadAdapterPlugin ],
     }  )
-        .catch( error => {                                  
+        .catch( error => {
             console.error( error );
-        } );                                        
+        } );
 
         ClassicEditor
         .create( document.querySelector( '#generalinfo-ru' ), {
@@ -293,7 +232,7 @@ ClassicEditor
         .catch( error => {
             console.error( error );
         } );
-      
+
 </script>
-    
+
 @endsection

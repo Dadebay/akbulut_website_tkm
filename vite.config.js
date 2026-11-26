@@ -11,10 +11,31 @@ export default defineConfig({
     resolve: {
         alias: [
             {
-                // this is required for the SCSS modules
                 find: /^~(.*)$/,
                 replacement: '$1',
             },
         ],
+    },
+    build: {
+        // Minify production builds
+        minify: 'terser',
+        terserOptions: {
+            compress: {
+                drop_console: true,   // console.log'ları üretimden kaldır
+                drop_debugger: true,
+            },
+        },
+        rollupOptions: {
+            output: {
+                // Büyük kütüphaneleri ayrı chunk'a ayır (cache etmek için)
+                manualChunks: {
+                    vendor: ['bootstrap'],
+                },
+            },
+        },
+        // CSS'i de minify et
+        cssMinify: true,
+        // Chunk uyarı limitini artır
+        chunkSizeWarningLimit: 1000,
     },
 });

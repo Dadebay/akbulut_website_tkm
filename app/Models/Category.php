@@ -11,6 +11,7 @@ use Spatie\MediaLibrary\MediaCollections\FileAdder;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Image\Exceptions\InvalidManipulation;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class Category extends Model implements HasMedia
 {
@@ -19,6 +20,33 @@ class Category extends Model implements HasMedia
     protected $table = 'categories';
 
     protected $guarded = [];
+
+    /**
+     * Auto-generate slug from English name when creating/updating.
+     */
+    protected static function booted(): void
+    {
+        static::saving(function (Category $category) {
+            if (empty($category->slug)) {
+                $base = Str::slug($category->name_en ?? 'category');
+                $slug = $base;
+                $i = 1;
+                while (static::where('slug', $slug)->where('id', '!=', $category->id ?? 0)->exists()) {
+                    $slug = $base . '-' . $i++;
+                }
+                $category->slug = $slug;
+            }
+        });
+    }
+
+    /**
+     * Get category by slug, falling back to ID for legacy URLs.
+     */
+    public static function findBySlugOrId(string $slugOrId): ?self
+    {
+        return static::where('slug', $slugOrId)->first()
+            ?? static::find($slugOrId);
+    }
 
     public function children()
     {
@@ -42,7 +70,7 @@ class Category extends Model implements HasMedia
 
     public function getCategoryCardImage()
     {
-        return !is_null($this->getFirstMedia('categories')) ? $this->getFirstMedia('categories')->getUrl('card') : asset('images/placeholder_category_1x05.png');
+        return !is_null($this->getFirstMedia('categories')) ? $this->getFirstMedia('categories')->getUrl('card') : asset('images/placeholders/category-wide.webp');
     }
 
     public function registerMediaCollections(): void
@@ -62,6 +90,7 @@ class Category extends Model implements HasMedia
             //     ->nonQueued();
 
             $this->addMediaConversion('thumb')
+                ->format('webp')
                 ->width(367)->height(367)
                 ->sharpen(5)
                 ->optimize()
@@ -69,6 +98,7 @@ class Category extends Model implements HasMedia
                 ->performOnCollections('categories');
 
             $this->addMediaConversion('card')
+                ->format('webp')
                 ->width(800)->height(800*0.7)
                 ->sharpen(5)
                 ->optimize()

@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Allow: /
+
+Disallow: /admin/
+Disallow: /admin/*
+Disallow: /storage/
+Disallow: /vendor/
+
+Sitemap: https://akbulut.com.tm/sitemap.xml

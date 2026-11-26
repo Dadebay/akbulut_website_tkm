@@ -5,7 +5,7 @@
     .contact-section {
         position: relative;
         padding: 80px 0;
-        background: url('{{ asset('images/background.jpg') }}') center center / cover no-repeat;
+        background: url('{{ asset('images/banners/contact-background.webp') }}') center center / cover no-repeat;
         overflow: hidden;
     }
     .contact-section::before {
@@ -42,12 +42,19 @@
     }
     .contact-map-iframe {
         width: 100%;
-        height: 480px;
+        height: 390px;
         border: 0;
         display: block;
     }
+    .contact-office-address {
+        padding: 18px 20px;
+        color: #fff;
+        font-size: 0.92rem;
+        line-height: 1.55;
+    }
+    .contact-office-address strong,
+    .contact-map-label strong { display: block; }
     .contact-map-label {
-        background: rgba(255,255,255,0.08);
         padding: 16px 20px;
         display: flex;
         align-items: center;
@@ -56,7 +63,26 @@
         font-size: 0.92rem;
         border-top: 1px solid rgba(255,255,255,0.1);
     }
+    .contact-office-address.is-active,
+    .contact-map-label.is-active { background: rgba(255,255,255,0.12); }
     .contact-map-label svg { flex-shrink: 0; }
+    .contact-location-button {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        line-height: inherit;
+        cursor: pointer;
+        text-decoration: underline;
+        text-decoration-color: rgba(255,255,255,0.65);
+        text-underline-offset: 3px;
+    }
+    .contact-location-button:hover { text-decoration-color: #fff; }
+    .contact-location-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
     .contact-form-wrapper {
         padding: 36px 32px;
     }
@@ -204,23 +230,28 @@
 
         <div class="row g-4 align-items-stretch">
 
-            {{-- Left: OpenStreetMap --}}
+            {{-- Office address and showroom map --}}
             <div class="col-lg-6">
                 <div class="contact-card">
-                    <iframe
-                        class="contact-map-iframe"
-                        src="https://maps.google.com/maps?q=37.9563845,58.4241547&z=18&t=h&output=embed"
-                        allowfullscreen=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
-                    <div class="contact-map-label">
+                    <div class="contact-office-address" data-location-row>
+                        <button type="button" class="contact-location-button" data-map-src="https://maps.google.com/maps?q=37.946762,58.441262&amp;z=18&amp;t=h&amp;output=embed" data-map-title="@lang('main.head_office')" aria-pressed="false"><strong>@lang('main.head_office')</strong><span>@lang('main.office_address')</span></button>
+                    </div>
+                    <div class="contact-map-label is-active" data-location-row>
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
-                        <a href="https://www.google.com/maps/place/Ak+bulut+%22HJ%22/@37.9565135,58.4239424,448m/data=!3m1!1e3!4m6!3m5!1s0x3f6fffea54fa4265:0x9e8711703cd46699!8m2!3d37.9563845!4d58.4241547!16s%2Fg%2F11h0bhhg48?entry=ttu" target="_blank" style="color:inherit;text-decoration:none;">G. Kuliyev st. 29, Ashgabat, Turkmenistan</a>
+                        <div><button type="button" class="contact-location-button" data-map-src="https://maps.google.com/maps?q=37.9563845,58.4241547&amp;z=18&amp;t=h&amp;output=embed" data-map-title="@lang('main.showroom')" aria-pressed="true"><strong>@lang('main.showroom')</strong>@lang('main.showroom_address')</button></div>
                     </div>
+                    <iframe
+                        id="contactLocationMap"
+                        class="contact-map-iframe"
+                        src="https://maps.google.com/maps?q=37.9563845,58.4241547&z=18&t=h&output=embed"
+                        title="@lang('main.showroom')"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
                 </div>
             </div>
 
@@ -279,6 +310,23 @@
 </div>
 
 <script>
+    (function () {
+        const map = document.getElementById('contactLocationMap');
+        const locations = document.querySelectorAll('#contact .contact-location-button');
+        locations.forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (button.getAttribute('aria-pressed') === 'true') return;
+                map.src = button.dataset.mapSrc;
+                map.title = button.dataset.mapTitle;
+                locations.forEach(function (location) {
+                    const active = location === button;
+                    location.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    location.closest('[data-location-row]').classList.toggle('is-active', active);
+                });
+            });
+        });
+    }());
+
     function closeContactSuccess() {
         document.getElementById('contactSuccessOverlay').classList.remove('show');
     }

@@ -1,5 +1,12 @@
 @extends('layouts.site')
 
+@section('seo_title'){{ app()->getLocale() === 'ru' ? 'Акбулют — 10 лет' : (app()->getLocale() === 'tk' ? 'Akbulut — 10 Ýyl' : 'Akbulut — 10 Years') }}@endsection
+@section('seo_description'){{ app()->getLocale() === 'ru' ? 'ES Ak Bulut — ведущий производитель подвесных потолков в Туркменистане. Более 500 сотрудников, экспорт в 10+ стран. Виниловые, Lay-in, Clip-in потолочные системы высокого качества.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut — Türkmenistanyň öňdebaryjy asma potolok kärhanasy. 500+ işgär, 10+ ýurda eksport. Winil, Lay-in, Clip-in potolok sistemleri.' : 'ES Ak Bulut — leading suspended ceiling manufacturer in Turkmenistan. 500+ employees, export to 10+ countries. Vinyl, Lay-in, Clip-in ceiling systems.') }}@endsection
+@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'Акбулют, Ак Булут, подвесные потолки Туркменистан, виниловые потолки, lay-in потолок, clip-in потолок, гипсокартон, сухие смеси, строительные материалы Ашхабад, потолочные панели, T-профиль, металлический дюбель, подвес для потолка, монтаж подвесного потолка, кассетный потолок, армстронг потолок, строительство Туркменистан, отделочные материалы, потолочный профиль, минеральная плита, подвесная система, гипс, штукатурка, цемент, цвёрдый потолок, производитель строительных материалов' : (app()->getLocale() === 'tk' ? 'Akbulut, Ak Bulut, asma potolok Türkmenistan, winil potolok, lay-in, clip-in, gipskarton, gury garyndy, gurluşyk materiallary Aşgabat, potolok panelleri, T-profil, metal dübel, potolok asgyçy, asma potolok gurnamak, kaset potolok, armstronk potolok, gurluşyk Türkmenistan, bezeg materiallary, potolok profili, mineral plita, asma ulgam, gips, suwag, sement, gurluşyk önümleri öndürijisi' : 'Akbulut, Ak Bulut, suspended ceiling Turkmenistan, vinyl ceiling, lay-in, clip-in, gypsum board, dry mix, construction materials Ashgabat, ceiling panels, T-bar profile, metal dowel, ceiling hanger, suspended ceiling installation, cassette ceiling, Armstrong ceiling, construction Turkmenistan, finishing materials, ceiling profile, mineral tile, suspension system, gypsum, plaster, cement, building materials manufacturer') }}@endsection
+@section('og_title'){{ app()->getLocale() === 'ru' ? 'Акбулют — 10 лет достижений' : (app()->getLocale() === 'tk' ? 'Akbulut — 10 ýyllyk üstünlik' : 'Akbulut — 10 Years of Excellence') }}@endsection
+@section('og_description'){{ app()->getLocale() === 'ru' ? 'ES Ak Bulut — ведущий производитель подвесных потолочных систем в Туркменистане с 2014 года.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut — 2014-nji ýyldan bäri Türkmenistanyň öňdebaryjy asma potolok kärhanasy.' : 'ES Ak Bulut — leading suspended ceiling manufacturer in Turkmenistan since 2014.') }}@endsection
+@section('og_image'){{ asset('images/brand/logo-blue.webp') }}@endsection
+
 @section('css')
 <style>
     :root {
@@ -38,7 +45,7 @@
 
     /* ── Hero ── */
     .hero-section {
-        background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 60%, #1a8de8 100%);
+        background: linear-gradient(135deg, #0a3fd9 0%, #0d7cf2 50%, #14c8ff 100%);
         padding: 128px 0 108px;
         text-align: center;
         position: relative;
@@ -448,9 +455,9 @@
                 <p class="hero-subtitle">@lang('main.years_of_excellence')</p>
                 <p class="hero-years">AK BULUT</p>
                 <div class="hero-tagline">
-                    <span class="hero-tagline-word">Binýadymyz berk</span>
-                    <span class="hero-tagline-word">Işimiz ygtybarly</span>
-                    <span class="hero-tagline-word">Geljegiñiz aýdyň</span>
+                    <span class="hero-tagline-word">@lang('main.tagline_foundation')</span>
+                    <span class="hero-tagline-word">@lang('main.tagline_work')</span>
+                    <span class="hero-tagline-word">@lang('main.tagline_future')</span>
                 </div>
                 <div class="hero-scroll" onclick="document.querySelector('.stats-section').scrollIntoView({behavior:'smooth'})" aria-hidden="true">
                     <svg width="18" height="22" viewBox="0 0 16 20" fill="none">
@@ -509,7 +516,7 @@
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a529e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                             </div>
                             <span class="stat-number counter" data-target="150">0</span>
-                            <div class="stat-label">@lang('main.products')</div>
+                            <div class="stat-label">@lang('main.products_stat')</div>
                         </div>
                     </div>
                 </div>

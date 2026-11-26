@@ -10,17 +10,10 @@
             $isStaticImage = false;
 
             if (str_contains($backendPhoto, 'home_sliders/770')) {
-                if (LaravelLocalization::getCurrentLocale() == 'ru') {
-                    $sliderPhoto = asset('images/akbulut_ru.png');
-                    $isStaticImage = true;
-                } elseif (LaravelLocalization::getCurrentLocale() == 'en') {
-                    $sliderPhoto = asset('images/akbulut_en.png');
-                    $isStaticImage = true;
-                } else {
-                    $sliderPhoto = $backendPhoto ?: asset('images/akbulut_tk.png');
-                }
+                $sliderPhoto = asset('images/brand/logo-blue.webp');
+                $isStaticImage = true;
             } else {
-                $sliderPhoto = $backendPhoto ?: asset('images/placeholder.jpg');
+                $sliderPhoto = $backendPhoto ?: asset('images/placeholder.webp');
             }
 
             $sliderCaption = $slider->caption ?? '';

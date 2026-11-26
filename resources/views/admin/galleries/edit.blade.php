@@ -1,75 +1,59 @@
 @extends('layouts.app')
 
+@section('page_title', 'Suraty üýtget')
+
 @section('content')
-<section class="content-header">
-    
-  </section>
     <div class="container-fluid">
-        <section class="content-header">
-            <div class="container-fluid">
-              <div class="row mb-2">
-                <div class="col-sm-6">
-                  <h4>Gallery goş</h4>
-                </div>
-                <div class="col-sm-6">
-                  <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}">Esasy Sahypa</a></li>
-                    <li class="breadcrumb-item active">Gallery edit</li>
-                  </ol>
-                </div>
-              </div>
-            </div><!-- /.container-fluid -->
-          </section>
+        <x-admin.partials.page-header title="Suraty üýtget" :breadcrumbs="[
+            ['label' => 'Esasy Sahypa', 'url' => route('home')],
+            ['label' => 'Gallereya', 'url' => route('galleries.index')],
+            ['label' => 'Üýtget'],
+        ]" />
 
-
-          <div class="col-md-6">
-            <!-- general form elements -->
-            <div class="card card-primary">
-              <div class="card-header">
-                <h4 class="card-title">edit gallery</h4>
-              </div>
-              <!-- /.card-header -->
-              <!-- form start -->
-              <form role="form" method="post" action="{{ route('galleries.update', $gallery->id) }}" 
-                enctype="multipart/form-data">
+        <div class="form-card-wrap">
+            <div class="card">
+                <form method="post" action="{{ route('galleries.update', $gallery->id) }}" enctype="multipart/form-data">
                     @csrf
                     @method('patch')
-                <div class="card-body">
-                        @foreach ($errors->all() as $error)
-                            <div>{{ $error }}</div>
-                        @endforeach   
-                        
-                    @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                        <div class="form-group">
-                            <label for="name-{{ $localeCode }}">{{ $properties['native'] }} caption</label>
-                            <input type="text" id="name-{{ $localeCode }}"
-                                class="form-control 
-                                {{ $errors->has('caption_.' . $localeCode) ? ' is-invalid' : '' }}"
+                    <div class="card-body">
+                        <x-admin.partials.lang-tabs :locales="['tk' => 'TM', 'ru' => 'RU', 'en' => 'EN']">
+                            <div class="lang-tab-panel active" data-lang-panel="tk">
+                                <div class="form-group">
+                                    <label for="caption-tk">Ýazgy (türkmençe)</label>
+                                    <input type="text" id="caption-tk"
+                                        class="form-control {{ $errors->has('caption_tk') ? 'is-invalid' : '' }}"
+                                        name="caption_tk" value="{{ old('caption_tk', $gallery->getCaptionTranslationAttr('tk')) }}" autocomplete="off">
+                                    @error('caption_tk')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="lang-tab-panel" data-lang-panel="ru">
+                                <div class="form-group">
+                                    <label for="caption-ru">Ýazgy (rusça)</label>
+                                    <input type="text" id="caption-ru" class="form-control" name="caption_ru"
+                                        value="{{ old('caption_ru', $gallery->getCaptionTranslationAttr('ru')) }}" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="lang-tab-panel" data-lang-panel="en">
+                                <div class="form-group">
+                                    <label for="caption-en">Ýazgy (iňlisçe)</label>
+                                    <input type="text" id="caption-en" class="form-control" name="caption_en"
+                                        value="{{ old('caption_en', $gallery->getCaptionTranslationAttr('en')) }}" autocomplete="off">
+                                </div>
+                            </div>
+                        </x-admin.partials.lang-tabs>
 
-                                name="caption_{{ $localeCode }}"
-                                 value="{{ $gallery->getCaptionTranslationAttr($localeCode) }}"
-                                   autocomplete="off">
-
-                                <span class="invalid-feedback" role="alert"><strong>Adyny hökman girizmeli</strong></span>
-                        </div>
-                    @endforeach
-
-                    <div class="form-group">
-                        <label for="parent_id">Image</label>
-                        <a href="{{ !is_null($gallery->getFirstMedia('galleries')) ? $gallery->getFirstMedia('galleries')->getUrl('thumb') : asset('images/profile.png') }}">{{!is_null($gallery->getFirstMedia('galleries')) ? $gallery->getFirstMedia('galleries')->getUrl('thumb') : asset('images/profile.png')}}</a>
-                        <input type="file" name="gallery_image" class="form-control" id="" accept="image/png, image/gif, image/jpeg">
+                        <x-admin.partials.image-upload name="gallery_image" label="Surat"
+                            :current="!is_null($gallery->getFirstMedia('galleries')) ? $gallery->getFirstMedia('galleries')->getUrl('thumb') : null" />
                     </div>
 
-
-                </div>
-                <!-- /.card-body -->
-
-                <div class="card-footer">
-                  <button type="submit" class="btn btn-primary">Save</button>
-                </div>
-              </form>
+                    <div class="form-sticky-footer">
+                        <a href="{{ route('galleries.index') }}" class="btn btn-ghost">Yza</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Ýatda sakla</button>
+                    </div>
+                </form>
             </div>
-            <!-- /.card -->
-          </div>
+        </div>
     </div>
 @endsection

@@ -1,96 +1,106 @@
 @extends('layouts.app')
-@section('title')
-    Otzyv
-@endsection
 
-@section('css')
+@section('page_title', 'Feedback')
+
+@push('page_css')
     <style>
 
         .timeline-item {
-            box-shadow: 0 0 1px rgba(0, 0, 0, .125), 0 1px 3px rgba(0, 0, 0, .2);
-            border-radius: .25rem;
+            box-shadow: 0 4px 14px rgba(15, 40, 100, 0.05);
+            border: 1px solid #eceff5;
+            border-radius: 14px;
             background: #fff;
             color: #495057;
-            margin-left: 15px;
-            margin-right: 15px;
+            margin-left: 0;
+            margin-right: 0;
             margin-top: 0;
             padding: 0;
             position: relative;
+            overflow: hidden;
         }
 
         .time {
-            color: #999;
+            color: #9aa3b2;
             float: right;
-            font-size: 12px;
-            padding: 10px;
+            font-size: 12.5px;
+            padding: 16px 20px 0 0;
         }
 
         .timeline-header {
-            border-bottom: 1px solid rgba(0, 0, 0, .125);
-            color: #495057;
+            border-bottom: 1px solid #eef0f6;
+            color: #1f2635;
             font-size: 16px;
+            font-weight: 600;
             line-height: 1.1;
             margin: 0;
-            padding: 10px;
+            padding: 16px 20px;
         }
 
-        .timeline-body, .timeline-footer {
-            padding: 10px;
+        .timeline-body {
+            padding: 16px 20px;
+            font-size: 14.5px;
+            color: #4b5568;
+        }
+
+        .timeline-footer {
+            padding: 12px 20px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timeline-footer .feedback-phone {
+            margin: 0;
+            font-size: 13.5px;
+            color: #4b5568;
+        }
+
+        .timeline-footer .feedback-phone a {
+            color: var(--brand-blue);
+            text-decoration: none;
         }
 
     </style>
-@endsection
+@endpush
+
 @section('content')
 
-    <div class="justify-content-between align-items-center flex-wrap">
+    <div class="container-fluid">
+        <x-admin.partials.page-header title="Feedback" :breadcrumbs="[
+            ['label' => 'Esasy Sahypa', 'url' => route('home')],
+            ['label' => 'Feedback'],
+        ]" />
 
-        <div class="float-left">
-            <h4 class="mb-3 mb-md-0">Feedbacks</h4>
-        </div>
+        @forelse($feedbacks as $feedback)
+            <div class="timeline-item my-3">
+                <span class="time"><i class="fas fa-clock"></i> {{ $feedback->created_at->diffForHumans() }}</span>
+                <h3 class="timeline-header"><b>{{ $feedback->name }}</b> teswir iberdi</h3>
 
+                <div class="timeline-body">
+                    {{ $feedback->body }}
+                </div>
 
-        <div class="clearfix mb-3"></div>
+                <div class="timeline-footer">
+                    <span class="feedback-phone">
+                        @if($feedback->phone)
+                            <i class="fas fa-phone"></i> <a href="tel:{{ $feedback->phone }}">{{ $feedback->phone }}</a>
+                        @endif
+                    </span>
 
-        @foreach($feedbacks as $feedback)
-            <div>
-                <div class="timeline-item my-3">
-                    <span class="time"><i class="fas fa-clock"></i> {{ $feedback->created_at->diffForHumans() }}</span>
-                    <h3 class="timeline-header"><b>{{ $feedback->name }}</b> sent you feedback</h3>
-
-                    <div class="timeline-body">
-                        {{ $feedback->body }}
-                       
-                    </div>
-
-                    <blockquote class="float-right mr-3"><i>{{ $feedback->phone}}</i></blockquote>
-                    <div class="timeline-footer">
-                        <form method="post" action="{{ route('feedbacks.destroy', $feedback->id) }}" class="edit-delete"
-                              id="em-{{ $feedback->id }}">
-                            @csrf
-                            @method('delete')
-
-                            <a href="#" class="btn btn-danger " title="remove"
-                               onclick="if(confirm('are u sure u want to delete this feedback?'))
-                                       { document.getElementById('em-{{ $feedback->id }}').submit() }"
-                            ><i data-icon="remove"></i> DELETE </a>
-
-                        </form>
-                    </div>
+                    <button type="button" class="btn btn-danger btn-sm" data-confirm-delete
+                        data-action-url="{{ route('feedbacks.destroy', $feedback->id) }}">
+                        <i class="fas fa-trash"></i> Poz
+                    </button>
                 </div>
             </div>
+        @empty
+            <x-admin.partials.empty-state icon="fa-comment-dots" title="Häzirlikçe feedback ýok"
+                hint="Ulanyjylardan gelen teswirler bu ýerde görkeziler." />
+        @endforelse
 
-        @endforeach
-        <div class="w-100 justify-content-center d-flex py-5">
+        <div class="w-100 justify-content-center d-flex py-4">
             {{ $feedbacks->links() }}
         </div>
     </div>
-
-
-
-
-
-@endsection
-
-@section('js')
 
 @endsection

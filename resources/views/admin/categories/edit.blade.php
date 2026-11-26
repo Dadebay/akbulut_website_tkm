@@ -1,87 +1,72 @@
 @extends('layouts.app')
 
+@section('page_title', 'Kategoriýany üýtget')
+
 @section('content')
-<section class="content-header">
-
-  </section>
     <div class="container-fluid">
-        <section class="content-header">
-            <div class="container-fluid">
-              <div class="row mb-2">
-                <div class="col-sm-6">
-                  <h4>Kategoriýa goş</h4>
-                </div>
-                <div class="col-sm-6">
-                  <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}">Esasy Sahypa</a></li>
-                    <li class="breadcrumb-item active">Kategoriýa goş</li>
-                  </ol>
-                </div>
-              </div>
-            </div><!-- /.container-fluid -->
-          </section>
+        <x-admin.partials.page-header title="Kategoriýany üýtget" :breadcrumbs="[
+            ['label' => 'Esasy Sahypa', 'url' => route('home')],
+            ['label' => 'Kategoriyalar', 'url' => route('categories.index')],
+            ['label' => 'Üýtget'],
+        ]" />
 
-
-          <div class="col-md-6">
-            <!-- general form elements -->
-            <div class="card card-primary">
-              <div class="card-header">
-                <h4 class="card-title">täze kategoriýa</h4>
-              </div>
-              <!-- /.card-header -->
-              <!-- form start -->
-              <form role="form" method="post" action="{{ route('categories.update', $category->id) }}" enctype="multipart/form-data">
+        <div class="form-card-wrap">
+            <div class="card">
+                <form method="post" action="{{ route('categories.update', $category->id) }}" enctype="multipart/form-data">
                     @csrf
                     @method('patch')
-                <div class="card-body">
+                    <div class="card-body">
+                        <x-admin.partials.lang-tabs :locales="['tk' => 'TM', 'ru' => 'RU', 'en' => 'EN']">
+                            <div class="lang-tab-panel active" data-lang-panel="tk">
+                                <div class="form-group">
+                                    <label for="name-tk">Ady (türkmençe)</label>
+                                    <input type="text" id="name-tk"
+                                        class="form-control {{ $errors->has('name_tk') ? 'is-invalid' : '' }}"
+                                        name="name_tk" value="{{ old('name_tk', $category->getNameTranslationAttr('tk')) }}" required autocomplete="off">
+                                    @error('name_tk')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="lang-tab-panel" data-lang-panel="ru">
+                                <div class="form-group">
+                                    <label for="name-ru">Ady (rusça) <span class="text-muted font-weight-normal">(hökman däl)</span></label>
+                                    <input type="text" id="name-ru" class="form-control" name="name_ru"
+                                        value="{{ old('name_ru', $category->getNameTranslationAttr('ru')) }}" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="lang-tab-panel" data-lang-panel="en">
+                                <div class="form-group">
+                                    <label for="name-en">Ady (iňlisçe) <span class="text-muted font-weight-normal">(hökman däl)</span></label>
+                                    <input type="text" id="name-en" class="form-control" name="name_en"
+                                        value="{{ old('name_en', $category->getNameTranslationAttr('en')) }}" autocomplete="off">
+                                </div>
+                            </div>
+                        </x-admin.partials.lang-tabs>
 
-                        @foreach ($errors->all() as $error)
-                            <div>{{ $error }}</div>
-                        @endforeach   
-                        
-                    @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
                         <div class="form-group">
-                            <label for="name-{{ $localeCode }}">{{ $properties['native'] }} ady</label>
-                            <input type="text" id="name-{{ $localeCode }}"
-                                class="form-control {{ $errors->has('name.' . $localeCode) ? ' is-invalid' : '' }}"
-                                name="name_{{ $localeCode }}" value="{{ $category->getNameTranslationAttr($localeCode) }}" required autocomplete="off">
-
-                                <span class="invalid-feedback" role="alert"><strong>Adyny hökman girizmeli</strong></span>
+                            <label for="parent_id">Ene kategoriýa</label>
+                            <select name="parent_id" id="parent_id" class="form-control">
+                                <option value="">Ene kategoriýa saýlaň (hökman däl)</option>
+                                @foreach ($parent_categories as $item)
+                                    <option value="{{ $item->id }}"
+                                        {{ $category->parent && $category->parent->id == $item->id ? 'selected' : '' }}>
+                                        {{ $item->name_tk }}
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
-                    @endforeach
 
-                <div class="form-group">
-                  <label for="parent_id">Parent Category</label>
-                  <select name="parent_id" id="parent_id" class="form-control">
-                    <option disabled selected>Select parent Category</option>
-                    @foreach ($parent_categories as $item)
-                        <option value="{{$item->id}}" 
-                            {{$category->parent &&  $category->parent->id == $item->id ? 'selected' : ''}}>{{$item->name_tk}}</option>
-                        
-                    @endforeach
-                  </select>
-                </div>
+                        <x-admin.partials.image-upload name="category_image" label="Surat"
+                            :current="$category->getCategoryCardImage()" />
+                    </div>
 
-                <div class="form-group">
-                  <label for="parent_id">Image</label>
-                  <input type="file" name="category_image" class="form-control" id="">
-                </div>
-
-
-                </div>
-                <!-- /.card-body -->
-
-                <div class="card-footer">
-                  <button type="submit" class="btn btn-primary">Submit</button>
-                </div>
-              </form>
+                    <div class="form-sticky-footer">
+                        <a href="{{ route('categories.index') }}" class="btn btn-ghost">Yza</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Ýatda sakla</button>
+                    </div>
+                </form>
             </div>
-            <!-- /.card -->
-          </div>
-
-
-
-
-
+        </div>
     </div>
 @endsection

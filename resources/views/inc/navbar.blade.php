@@ -2,7 +2,7 @@
   <div class="container d-flex  justify-content-between align-items-center">
       <div class="logo">
         <a class="nav-link" href="{{url('/')}}">
-          <img src="{{asset('images/logo.png')}}" alt="Akbulut">
+          <img src="{{asset('images/brand/logo-blue.webp')}}" alt="Ak Bulut">
         </a>
       </div>
       <ul class="links gap-4 d-flex justify-content-between align-items-center">
@@ -54,7 +54,7 @@
 <div class="container">
   <header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
     <a href="{{route('web.home')}}" class="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
-      <img class="logo" style="height: 6vw;" src="{{asset('images/logo.png')}}" alt="Akbulut">
+      <img class="logo" style="height: 6vw;" src="{{asset('images/brand/logo-blue.webp')}}" alt="Ak Bulut">
     </a>  
 
     <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
@@ -83,12 +83,12 @@
           {{-- <img src="https://github.com/mdo.png" alt="mdo" width="32" height="32" class="rounded-circle"> --}}
           {{-- {{LaravelLocalization::getCurrentLocale()}} --}}
           @if (LaravelLocalization::getCurrentLocale() == 'ru')
-          <img src="{{asset('images/ru.svg')}}" width="32" height="32" alt="Russian">
+          <img src="{{asset('images/icons/flag-ru.svg')}}" width="32" height="32" alt="Russian">
               
           @elseif(LaravelLocalization::getCurrentLocale() == 'tk')
-          <img src="{{asset('images/tm.svg')}}" width="32" height="32" alt="Turkmen">
+          <img src="{{asset('images/icons/flag-tm.svg')}}" width="32" height="32" alt="Turkmen">
           @else
-          <img src="{{asset('images/us.svg')}}" width="32" height="32" alt="Usa">
+          <img src="{{asset('images/icons/flag-us.svg')}}" width="32" height="32" alt="Usa">
           
           @endif
         </a>

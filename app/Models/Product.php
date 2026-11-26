@@ -48,6 +48,7 @@ class Product extends Model implements HasMedia
     {
         try {
             $this->addMediaConversion('thumb')
+                ->format('webp')
                 ->width(400)->height(400)
                 ->sharpen(5)
                 ->optimize()
@@ -55,6 +56,7 @@ class Product extends Model implements HasMedia
                 ->performOnCollections('products');
 
             $this->addMediaConversion('card')
+                ->format('webp')
                 ->width(800)->height(800)
                 ->sharpen(5)
                 ->optimize()
