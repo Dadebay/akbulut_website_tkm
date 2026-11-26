@@ -1,9 +1,9 @@
 @extends('layouts.site')
 
-@section('seo_title'){{ app()->getLocale() === 'ru' ? 'Продукты' : (app()->getLocale() === 'tk' ? 'Önümler' : 'Products') }}@endsection
+@section('seo_title'){{ trans('main.products') }}@endsection
 @section('seo_description'){{ app()->getLocale() === 'ru' ? 'Полный каталог подвесных потолочных систем ES Ak Bulut: виниловые 60×60, 60×120, Lay-in, Clip-in системы, профили и комплектующие. Высокое качество, производство Туркменистан.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut asma potolok sistemleriniň doly katalogu: winil 60×60, 60×120, Lay-in, Clip-in. Ýokary hil, Türkmenistan önümçiligi.' : 'Full catalog of ES Ak Bulut suspended ceiling systems: vinyl 60×60, 60×120, Lay-in, Clip-in, profiles and accessories. High quality, Turkmenistan production.') }}@endsection
-@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'каталог потолков, виниловые потолки 60x60, виниловые потолки 60x120, lay-in потолок, clip-in потолок, T-профиль для потолка, L-угловой профиль, главный профиль 3600 мм, крестообразный профиль 1200 мм, крестообразный профиль 600 мм, пружинная клипса, металлический дюбель, подвес для потолка, потолочный подвес, омега профиль, клипсы для клип-ин, монтажная площадка, прижимная клипса, акустический потолок, минеральная потолочная плитка, кассетный металлический потолок, потолочные системы, Акбулут, Ак Булут, Туркменистан, Ашхабад, строительные материалы, отделочные материалы, потолочные комплектующие, крепёжные изделия' : (app()->getLocale() === 'tk' ? 'potolok katalogu, winil potolok 60x60, winil potolok 60x120, lay-in potolok, clip-in potolok, T-profil, L-burç profili, esasy profil 3600 mm, kesiş profil 1200 mm, kesiş profil 600 mm, ýaý klips, metal dübel, potolok asgyçy, omega profil, klip-in klipsleri, gurnama meýdançasy, basyş takogy, akustik potolok, mineral potolok plitasy, kaset metal potolok, potolok sistemleri, Akbulut, Ak Bulut, Türkmenistan, Aşgabat, gurluşyk materiallary, bezeg materiallary, potolok goşundylary, berkidiş önümleri' : 'ceiling catalog, vinyl ceiling 60x60, vinyl ceiling 60x120, lay-in ceiling, clip-in ceiling, T-bar profile, L-wall angle, main runner 3600mm, cross tee 1200mm, cross tee 600mm, spring clip, metal dowel, ceiling hanger, omega profile, clip-in clips, quick hanger, pressure wedge, acoustic ceiling, mineral ceiling tile, cassette metal ceiling, ceiling systems, Akbulut, Ak Bulut, Turkmenistan, Ashgabat, construction materials, finishing materials, ceiling accessories, fasteners') }}@endsection
-@section('og_title'){{ app()->getLocale() === 'ru' ? 'Каталог подвесных потолков — Акбулут' : (app()->getLocale() === 'tk' ? 'Asma Potolok Katalogu — Akbulut' : 'Suspended Ceiling Catalog — Akbulut') }}@endsection
+@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'каталог потолков, виниловые потолки 60x60, виниловые потолки 60x120, lay-in потолок, clip-in потолок, T-профиль для потолка, L-угловой профиль, главный профиль 3600 мм, крестообразный профиль 1200 мм, крестообразный профиль 600 мм, пружинная клипса, металлический дюбель, подвес для потолка, потолочный подвес, омега профиль, клипсы для клип-ин, монтажная площадка, прижимная клипса, акустический потолок, минеральная потолочная плитка, кассетный металлический потолок, потолочные системы, Акбулют, Ак Булут, Туркменистан, Ашхабад, строительные материалы, отделочные материалы, потолочные комплектующие, крепёжные изделия' : (app()->getLocale() === 'tk' ? 'potolok katalogu, winil potolok 60x60, winil potolok 60x120, lay-in potolok, clip-in potolok, T-profil, L-burç profili, esasy profil 3600 mm, kesiş profil 1200 mm, kesiş profil 600 mm, ýaý klips, metal dübel, potolok asgyçy, omega profil, klip-in klipsleri, gurnama meýdançasy, basyş takogy, akustik potolok, mineral potolok plitasy, kaset metal potolok, potolok sistemleri, Akbulut, Ak Bulut, Türkmenistan, Aşgabat, gurluşyk materiallary, bezeg materiallary, potolok goşundylary, berkidiş önümleri' : 'ceiling catalog, vinyl ceiling 60x60, vinyl ceiling 60x120, lay-in ceiling, clip-in ceiling, T-bar profile, L-wall angle, main runner 3600mm, cross tee 1200mm, cross tee 600mm, spring clip, metal dowel, ceiling hanger, omega profile, clip-in clips, quick hanger, pressure wedge, acoustic ceiling, mineral ceiling tile, cassette metal ceiling, ceiling systems, Akbulut, Ak Bulut, Turkmenistan, Ashgabat, construction materials, finishing materials, ceiling accessories, fasteners') }}@endsection
+@section('og_title'){{ app()->getLocale() === 'ru' ? 'Каталог подвесных потолков — Акбулют' : (app()->getLocale() === 'tk' ? 'Asma Potolok Katalogu — Akbulut' : 'Suspended Ceiling Catalog — Akbulut') }}@endsection
 @section('og_description'){{ app()->getLocale() === 'ru' ? 'Виниловые, Lay-in, Clip-in потолочные системы от ES Ak Bulut.' : (app()->getLocale() === 'tk' ? 'Winil, Lay-in, Clip-in potolok sistemleri — ES Ak Bulut.' : 'Vinyl, Lay-in, Clip-in ceiling systems by ES Ak Bulut.') }}@endsection
 @section('og_image'){{ asset('images/products.webp') }}@endsection
 
@@ -397,7 +397,7 @@
                             <span class="accent"></span>
                             {{ $currentCategory->name }}
                             <span style="font-size:.85rem;font-weight:400;color:var(--text-muted);margin-left:auto;">
-                                {{ $products->total() }} {{ trans('main.products') }}
+                                {{ trans('main.products_count', ['count' => $products->total()]) }}
                             </span>
                         </div>
                     @endif
@@ -455,11 +455,9 @@
 @endsection
 
 @section('js')
+<script src="{{asset('js/jquery.fancybox.js')}}"></script>
 <script>
-window.addEventListener('load', function () {
-    var s = document.createElement('script');
-    s.src = '{{ asset('js/jquery.fancybox.js') }}';
-    s.onload = function () {
+    $(document).ready(function () {
         $('.fancybox').fancybox({
             openEffect : 'fade',
             closeEffect: 'fade',
@@ -467,9 +465,7 @@ window.addEventListener('load', function () {
                 this.title = $(this.element).data('caption');
             }
         });
-    };
-    document.body.appendChild(s);
-});
+    });
 </script>
 @endsection
 

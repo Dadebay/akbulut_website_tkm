@@ -2,7 +2,7 @@
 
 @section('seo_title'){{ app()->getLocale() === 'ru' ? 'О компании' : (app()->getLocale() === 'tk' ? 'Biz Hakda' : 'About Us') }}@endsection
 @section('seo_description'){{ app()->getLocale() === 'ru' ? 'ES Ak Bulut — ведущий производитель подвесных потолков и строительных материалов в Туркменистане с 2014 года. Виниловые потолки, гипсокартон, сухие смеси, профили, ISO-сертификат, 500+ сотрудников, экспорт в 10+ стран.' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut — 2014-nji ýyldan bäri Türkmenistanyň öňdebaryjy asma potolok we gurluşyk materiallary kärhanasy. Winil potolok, gipskarton, gury garyndy, profiller, ISO şahadatnamasy, 500+ işgär.' : 'ES Ak Bulut — leading manufacturer of suspended ceilings and construction materials in Turkmenistan since 2014. Vinyl ceilings, gypsum board, dry mixes, profiles, ISO certificate, 500+ employees, export to 10+ countries.') }}@endsection
-@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'Акбулут, ES Ak Bulut, производитель потолков, строительные материалы Туркменистан, подвесные потолки, гипсокартон, сухие смеси, профиль для потолка, ISO сертификат, Ашхабад, потолочные системы, виниловые панели, монтажные материалы, крепёжные изделия, дюбель, анкер, потолочный подвес, строительство Туркменистан, отделочные материалы, производитель Ашхабад, экспорт строительных материалов, строительная компания' : (app()->getLocale() === 'tk' ? 'Akbulut, ES Ak Bulut, potolok öndürijisi, gurluşyk materiallary Türkmenistan, asma potolok, gipskarton, gury garyndy, potolok profili, ISO şahadatnamasy, Aşgabat, potolok sistemleri, winil paneller, gurnama materiallary, berkidiş önümleri, dübel, çüý, potolok asgyçy, gurluşyk Türkmenistan, bezeg materiallary, Aşgabat öndürijisi' : 'Akbulut, ES Ak Bulut, ceiling manufacturer, construction materials Turkmenistan, suspended ceilings, gypsum board, dry mixes, ceiling profile, ISO certificate, Ashgabat, ceiling systems, vinyl panels, mounting materials, fasteners, dowel, nail, ceiling hanger, construction Turkmenistan, finishing materials, manufacturer Ashgabat, construction materials export, construction company') }}@endsection
+@section('seo_keywords'){{ app()->getLocale() === 'ru' ? 'Акбулют, ES Ak Bulut, производитель потолков, строительные материалы Туркменистан, подвесные потолки, гипсокартон, сухие смеси, профиль для потолка, ISO сертификат, Ашхабад, потолочные системы, виниловые панели, монтажные материалы, крепёжные изделия, дюбель, анкер, потолочный подвес, строительство Туркменистан, отделочные материалы, производитель Ашхабад, экспорт строительных материалов, строительная компания' : (app()->getLocale() === 'tk' ? 'Akbulut, ES Ak Bulut, potolok öndürijisi, gurluşyk materiallary Türkmenistan, asma potolok, gipskarton, gury garyndy, potolok profili, ISO şahadatnamasy, Aşgabat, potolok sistemleri, winil paneller, gurnama materiallary, berkidiş önümleri, dübel, çüý, potolok asgyçy, gurluşyk Türkmenistan, bezeg materiallary, Aşgabat öndürijisi' : 'Akbulut, ES Ak Bulut, ceiling manufacturer, construction materials Turkmenistan, suspended ceilings, gypsum board, dry mixes, ceiling profile, ISO certificate, Ashgabat, ceiling systems, vinyl panels, mounting materials, fasteners, dowel, nail, ceiling hanger, construction Turkmenistan, finishing materials, manufacturer Ashgabat, construction materials export, construction company') }}@endsection
 @section('og_title'){{ app()->getLocale() === 'ru' ? 'О компании ES Ak Bulut' : (app()->getLocale() === 'tk' ? 'ES Ak Bulut Hakda' : 'About ES Ak Bulut') }}@endsection
 @section('og_description'){{ app()->getLocale() === 'ru' ? 'Ведущий производитель подвесных потолков и строительных материалов в Туркменистане с 2014 года.' : (app()->getLocale() === 'tk' ? '2014-nji ýyldan bäri Türkmenistanyň öňdebaryjy asma potolok we gurluşyk materiallary kärhanasy.' : 'Leading manufacturer of suspended ceilings and construction materials in Turkmenistan since 2014.') }}@endsection
 
@@ -323,7 +323,7 @@
                             <div class="doc-icon">PDF</div>
                             <p class="doc-title">{{ $doc['title'] }}</p>
                         </div>
-                        <span class="doc-download-btn" aria-label="{{ __('Download') }}">
+                        <span class="doc-download-btn" aria-label="@lang('main.download')">
                             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M7 1v8M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M2 11h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -355,7 +355,7 @@
                         </div>
                         <div class="meta-pill">
                             <span class="meta-value">7K</span>
-                            <small>{{ trans('main.products') }}</small>
+                            <small>{{ trans('main.products_stat') }}</small>
                         </div>
                         <div class="meta-pill">
                             <span class="meta-value">10+</span>

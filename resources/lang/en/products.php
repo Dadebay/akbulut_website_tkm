@@ -7,8 +7,8 @@ return [
     'gosha'=>'Spring clip',
     
     
-    'omega'=>'Omega spring tee runner',
-    'clip-in-clips'=>'String clips',
+    'omega'=>'Omega support profile',
+    'clip-in-clips'=>'Spring clips',
     'clip-in-asgy-masa'=>'Clip-in quick hanger',
     'basys-takoz'=>'Clip-in pressure wedge',
     'clip-in-connection-piece'=>'Clip-in connection piece',

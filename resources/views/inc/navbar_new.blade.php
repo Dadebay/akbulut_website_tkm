@@ -65,18 +65,12 @@
   $solidClass = $isHeroPage ? '' : ' sn-header--solid';
 @endphp
 <header class="sn-header{{ $solidClass }}">
-  <nav class="navbar navbar-expand-lg sn-nav">
+  <nav class="navbar navbar-expand-xxl sn-nav">
     <div class="container-fluid sn-inner">
 
       {{-- Logo --}}
       <a class="navbar-brand sn-logo" href="{{ route('web.home') }}">
-        @if ($currentLocale == 'ru')
-          <img src="{{ asset('images/akbulut_ru.webp') }}" alt="Akbulut">
-        @elseif($currentLocale == 'en')
-          <img src="{{ asset('images/akbulut_en.webp') }}" alt="Akbulut">
-        @else
-          <img src="{{ asset('images/akbulut_tk.webp') }}" alt="Akbulut">
-        @endif
+        <img src="{{ asset('images/akbulut-logo-blue.png') }}" alt="Ak Bulut">
       </a>
 
       {{-- Mobile toggle --}}
@@ -107,6 +101,10 @@
             @endforeach
           </div>
 
+          <button type="button" class="sn-search-btn" id="snSearchToggle" aria-label="@lang('main.search')" title="@lang('main.search')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+
           {{-- Language picker --}}
           <details class="sn-lang">
             <summary>
@@ -119,7 +117,7 @@
               </span>
             </summary>
             <div class="sn-lang-panel">
-              <p class="sn-lang-heading">{{ __('Select language') }}</p>
+              <p class="sn-lang-heading">@lang('main.select_language')</p>
               @foreach($supportedLocales as $localeCode => $properties)
                 @php $panelFlag = $flagMap[$localeCode] ?? $flagMap['en']; @endphp
                 <a rel="alternate" hreflang="{{ $localeCode }}"
@@ -160,7 +158,7 @@
 </script>
 
 {{-- ── Search Overlay ── --}}
-<div id="snSearchOverlay" class="sn-search-overlay" role="dialog" aria-modal="true" aria-label="search">
+<div id="snSearchOverlay" class="sn-search-overlay" role="dialog" aria-modal="true" aria-label="@lang('main.search')">
   <div class="sn-search-box">
     <form action="{{ route('web.search') }}" method="GET" class="sn-search-form" id="snSearchForm">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#9aa3b2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="sn-search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -173,7 +171,7 @@
         autocomplete="off"
         spellcheck="false"
       >
-      <button type="button" id="snSearchClose" class="sn-search-close" aria-label="Close">
+      <button type="button" id="snSearchClose" class="sn-search-close" aria-label="@lang('main.close')">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </form>

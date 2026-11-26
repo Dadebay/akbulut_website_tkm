@@ -252,6 +252,12 @@
     min-width: 52px;
     text-align: center;
 }
+.calc-estimate-note {
+    margin: 12px 4px 0;
+    color: #65738b;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
 
 /* Area badge shown after calc */
 .calc-area-badge {
@@ -298,7 +304,7 @@
                     <div class="calc-modal__subtitle">@lang('main.width') × @lang('main.height') → @lang('main.calc')</div>
                 </div>
             </div>
-            <button class="calc-modal__close" id="calcModalClose" aria-label="Close">&#x2715;</button>
+            <button class="calc-modal__close" id="calcModalClose" aria-label="@lang('main.close')">&#x2715;</button>
         </div>
 
         {{-- Body --}}
@@ -316,17 +322,17 @@
 
             {{-- Step 2: Dimensions --}}
             <div style="margin-top: 20px;">
-                <div class="calc-step-label">02 &mdash; @lang('main.width') &amp; @lang('main.height') (m²)</div>
+                <div class="calc-step-label">02 &mdash; @lang('main.width') &amp; @lang('main.height') (m)</div>
                 <div class="calc-dims">
                     <div class="calc-input-wrap">
                         <label>@lang('main.width') (m)</label>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 3H3v4h18V3z"/><path d="M3 7v14"/><path d="M21 7v14"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
-                        <input type="number" min="0.1" step="0.1" class="calc-input ini" placeholder="e.g. 5.0">
+                        <input type="number" min="0.1" step="0.1" class="calc-input ini" placeholder="5.0">
                     </div>
                     <div class="calc-input-wrap">
                         <label>@lang('main.height') (m)</label>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21h4V3H3v18z"/><path d="M7 3h14"/><path d="M7 21h14"/><line x1="12" y1="9" x2="12" y2="15"/></svg>
-                        <input type="number" min="0.1" step="0.1" class="calc-input uzynlygy" placeholder="e.g. 4.0">
+                        <input type="number" min="0.1" step="0.1" class="calc-input uzynlygy" placeholder="4.0">
                     </div>
                 </div>
             </div>
@@ -344,7 +350,7 @@
             <div id="calcResults">
                 <div class="calc-empty">
                     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
-                    <p>@lang('main.width') × @lang('main.height') giriziň we hasaplaň</p>
+                    <p>@lang('main.calc_empty')</p>
                 </div>
             </div>
 

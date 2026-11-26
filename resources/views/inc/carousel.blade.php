@@ -43,9 +43,7 @@ $count = count($slideItems);
                 $photo = $slide['photo'];
                 $isLogo = str_contains($photo, 'home_sliders/770');
                 if ($isLogo) {
-                    $locale = LaravelLocalization::getCurrentLocale();
-                    $photo = $locale === 'ru' ? asset('images/akbulut_ru.webp')
-                           : ($locale === 'en' ? asset('images/akbulut_en.webp') : asset('images/akbulut_tk.webp'));
+                    $photo = asset('images/akbulut-logo-blue.png');
                 }
                 $bgPhoto = $photo ?: asset('images/placeholder.webp');
                 $bgPos   = $slide['bg_pos'] ?? 'center center';

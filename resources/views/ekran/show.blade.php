@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tk" data-theme="dark">
+<html lang="{{ app()->getLocale() }}" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $horse['name'] }} — Türkmen Atlary</title>
-    <link rel="shortcut icon" href="{{ asset('images/mini_logo_rounded.png') }}" type="image/png">
+    <title>{{ $horse['name'] }} — {{ trans('horses.title') }}</title>
+    <link rel="icon" href="{{ asset('images/akbulut-favicon.png') }}?v=2" type="image/png" sizes="64x64">
     <link href="{{ asset('css/bootstrap.css') }}" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
@@ -327,9 +327,9 @@
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
                 <path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Yza
+            @lang('main.back')
         </a>
-        <span class="ek-header-title">Türkmen <span>Atlary</span></span>
+        <span class="ek-header-title">@lang('horses.title')</span>
 
         <div class="theme-toggle" onclick="toggleTheme()">
             <div class="theme-track">
@@ -356,23 +356,23 @@
             <div class="ek-info-area">
                 <div class="ek-stats-grid">
                     <div class="ek-stat">
-                        <div class="ek-stat-label">Ýaşy</div>
-                        <div class="ek-stat-value">{{ $horse['age'] }} ýaş</div>
+            <div class="ek-stat-label">@lang('horses.age')</div>
+            <div class="ek-stat-value">{{ $horse['age'] }}</div>
                     </div>
                     <div class="ek-stat">
-                        <div class="ek-stat-label">Reňki</div>
+            <div class="ek-stat-label">@lang('horses.color')</div>
                         <div class="ek-stat-value">{{ $horse['color'] }}</div>
                     </div>
                     <div class="ek-stat">
-                        <div class="ek-stat-label">Jynsy</div>
+            <div class="ek-stat-label">@lang('horses.gender')</div>
                         <div class="ek-stat-value">{{ $horse['gender'] }}</div>
                     </div>
                 </div>
 
-                <div class="ek-section-title">Barada</div>
+                <div class="ek-section-title">@lang('horses.about')</div>
                 <p class="ek-desc">{{ $horse['desc'] }}</p>
 
-                <div class="ek-section-title">Galerýa</div>
+                <div class="ek-section-title">@lang('horses.gallery')</div>
                 <div class="ek-gallery">
                     @php
                         $galleryImgs = ['3.jpg','5.jpg','7.jpg','9.jpg','11.jpg','13.jpg','15.jpg','2.jpg','4.jpg','6.jpg','8.jpg','10.jpg'];
@@ -382,7 +382,7 @@
                             if ($shown >= 9) break;
                             $shown++;
                             echo '<div class="ek-gallery-thumb" onclick="openLightbox(\''. asset('images/all_horses/'.$gi) .'\')">'
-                               . '<img src="' . asset('images/all_horses/'.$gi) . '" loading="lazy" alt="at resmi">'
+                               . '<img src="' . asset('images/all_horses/'.$gi) . '" loading="lazy" alt="' . e(trans('horses.image_alt')) . '">'
                                . '</div>';
                         }
                     @endphp
@@ -392,7 +392,7 @@
 
         <!-- RIGHT PANEL -->
         <div class="ek-right">
-            <div class="ek-video-label">Wideo — {{ $horse['name'] }}</div>
+            <div class="ek-video-label">@lang('horses.video') — {{ $horse['name'] }}</div>
 
             <div class="ek-circle-wrap">
                 <div class="ek-pulse-ring"></div>
@@ -412,7 +412,7 @@
 
 <!-- Full-page circle video overlay -->
 <div class="ek-video-page" id="videoPage">
-    <div class="ek-video-page-title">Wideo — {{ $horse['name'] }}</div>
+    <div class="ek-video-page-title">@lang('horses.video') — {{ $horse['name'] }}</div>
     <div class="ek-vp-wrap">
         <div class="ek-vp-ring"></div>
         <div class="ek-vp-ring"></div>
@@ -449,7 +449,7 @@
     <div class="ek-audio-waves" id="audioWaves">
         <span></span><span></span><span></span><span></span><span></span>
     </div>
-    <span class="ek-audio-label" id="audioLabel">Saz</span>
+    <span class="ek-audio-label" id="audioLabel">@lang('horses.music')</span>
 </div>
 
 <script>
@@ -463,7 +463,7 @@
     function applyTheme(t) {
         html.dataset.theme = t;
         themeIcon.textContent = t === 'dark' ? '🌙' : '☀️';
-        themeLabel.textContent = t === 'dark' ? 'Dark' : 'Light';
+        themeLabel.textContent = t === 'dark' ? @json(trans('horses.dark')) : @json(trans('horses.light'));
         localStorage.setItem('ek-theme', t);
     }
 

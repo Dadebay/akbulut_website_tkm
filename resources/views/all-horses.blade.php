@@ -1,10 +1,10 @@
 @extends('layouts.horse')
 
-@section('seo_title')Ahalteke Bedewleri — Türkmen Atlary | Akbulut@endsection
-@section('seo_description')Akbulut kolleksiýasynyň 16 sany Ahalteke bedewi. Türkmenistanyň milli aty bolan Ahalteke bedewleri hakda maglumat, suratlar we wideo.@endsection
-@section('seo_keywords')Ahalteke, Türkmen aty, bedew, Akbulut, Türkmenistan atlary, Ahalteke bedewi, ahalteke horse@endsection
-@section('og_title')Ahalteke Bedewleri — Akbulut@endsection
-@section('og_description')Akbulut kolleksiýasynyň 16 sany Ahalteke bedewi. Türkmenistanyň milli aty.@endsection
+@section('seo_title'){{ trans('horses.title') }} | Akbulut@endsection
+@section('seo_description'){{ trans('horses.description') }}@endsection
+@section('seo_keywords'){{ trans('horses.keywords') }}@endsection
+@section('og_title'){{ trans('horses.title') }} — Akbulut@endsection
+@section('og_description'){{ trans('horses.description') }}@endsection
 @section('og_image'){{ asset('images/all_horses/1.webp') }}@endsection
 
 @section('css')
@@ -209,8 +209,8 @@
 
 <div class="horses-hero">
     <div class="container">
-        <h1>Türkmen Atlary</h1>
-        <p>Ahalteke nesliniň iň görnükli bedewleri bilen tanyş boluň</p>
+        <h1>@lang('horses.title')</h1>
+        <p>@lang('horses.subtitle')</p>
     </div>
 </div>
 
@@ -234,18 +234,18 @@
                 <div class="horse-card-overlay"></div>
 
                 {{-- Breed badge top-right --}}
-                <div class="horse-card-badge">{{ $horse->breed ?? 'Ahalteke' }}</div>
+                <div class="horse-card-badge">{{ $horse->breed ?? trans('horses.default_breed') }}</div>
 
                 {{-- Info at the bottom --}}
                 <div class="horse-card-body">
                     <h3 class="horse-card-name">{{ $horse->name }}</h3>
                     <div class="horse-card-meta">
-                        @if($horse->age)   <span class="horse-meta-tag">{{ $horse->age }} ýaş</span> @endif
+                        @if($horse->age)   <span class="horse-meta-tag">{{ trans('horses.age_value', ['count' => $horse->age]) }}</span> @endif
                         @if($horse->color) <span class="horse-meta-tag">{{ $horse->color }}</span> @endif
                         @if($horse->gender)<span class="horse-meta-tag">{{ $horse->gender }}</span> @endif
                     </div>
                     <span class="horse-card-arrow">
-                        Giňişleýin
+                        @lang('horses.view_details')
                         <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </span>
                 </div>
@@ -255,8 +255,8 @@
         @else
         <div class="horses-empty">
             <p style="font-size:48px;margin-bottom:12px;">🐴</p>
-            <h3>Atlar heniz goşulmady</h3>
-            <p>Admin panelden at maglumatlary goşuň.</p>
+            <h3>@lang('horses.empty_title')</h3>
+            <p>@lang('horses.empty_message')</p>
         </div>
         @endif
     </div>

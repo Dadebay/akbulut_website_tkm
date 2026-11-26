@@ -8,7 +8,7 @@ return [
   
     'omega'=>'Несущий профиль Омега',
     'clip-in-clips'=>'Пружинная клипса',
-    'clip-in-asgy-masa'=>'Клип-ин подвес кронштейн',
+    'clip-in-asgy-masa'=>'Подвесной кронштейн Clip-in',
     'basys-takoz'=>'Клип-ин зажимная клипса',
     'clip-in-connection-piece'=>'Соединитель клип-ин профилей',
     'main-runner'=>'Основной несущий профиль',

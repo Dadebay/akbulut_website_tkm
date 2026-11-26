@@ -16,7 +16,7 @@
 <meta property="og:title" content="Подвесные потолки оптом в Казахстан — Ак Булут Производитель">
 <meta property="og:description" content="Прямые поставки от завода. ISO 9001. 4 млн м²/год. Дистрибьюторам — цена завода + эксклюзив по региону.">
 <meta property="og:url" content="https://akbulut.info/ru/distributor">
-<meta property="og:image" content="https://akbulut.info/images/akbulut_en.webp">
+<meta property="og:image" content="https://akbulut.info/images/akbulut-logo-blue.png">
 <meta property="og:locale" content="ru_RU">
 <script type="application/ld+json">
 {
@@ -25,7 +25,7 @@
   "name": "ES Ak Bulut",
   "alternateName": ["Ак Булут", "Akbulut HJ"],
   "url": "https://akbulut.info",
-  "logo": "https://akbulut.info/images/mini_logo_rounded.png",
+  "logo": "https://akbulut.info/images/akbulut-logo-blue.png",
   "description": "Производитель подвесных потолков и гипсокартонных систем в Туркменистане. Оптовые поставки в Казахстан и страны СНГ.",
   "foundingDate": "1994",
   "address": {

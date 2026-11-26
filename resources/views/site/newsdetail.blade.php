@@ -4,7 +4,7 @@
     $ndTitle  = $news->title ?? 'Akbulut Habarlary';
     $ndDesc   = \Illuminate\Support\Str::limit(strip_tags($news->body ?? ''), 160);
     $ndPhotos = is_array($news->photos ?? null) ? (object)($news->photos) : ($news->photos ?? null);
-    $ndImage  = $ndPhotos->original ?? $ndPhotos->thumb ?? asset('images/akbulut_en.webp');
+    $ndImage  = $ndPhotos->original ?? $ndPhotos->thumb ?? asset('images/akbulut-logo-blue.png');
 @endphp
 
 @section('seo_title'){{ $ndTitle }}@endsection
@@ -27,7 +27,7 @@
   "publisher": {
     "@type": "Organization",
     "name": "ES Ak Bulut",
-    "logo": { "@type": "ImageObject", "url": "{{ asset('images/mini_logo_rounded.png') }}" }
+    "logo": { "@type": "ImageObject", "url": "{{ asset('images/akbulut-logo-blue.png') }}" }
   }
 }
 </script>

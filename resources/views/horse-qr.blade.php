@@ -1,10 +1,10 @@
 @extends('layouts.horse')
 
-@section('seo_title'){{ $horse['name'] ?? 'Bedew' }} — Ahalteke Bedewi | Akbulut@endsection
-@section('seo_description'){{ \Illuminate\Support\Str::limit($horse['description'] ?? 'Akbulut Ahalteke bedewi.', 160) }}@endsection
-@section('seo_keywords')Ahalteke, {{ $horse['name'] ?? '' }}, Türkmen aty, bedew, Akbulut@endsection
+@section('seo_title'){{ $horse['name'] ?? trans('horses.default_breed') }} — {{ trans('horses.default_breed') }} | Akbulut@endsection
+@section('seo_description'){{ \Illuminate\Support\Str::limit($horse['description'] ?? trans('horses.description'), 160) }}@endsection
+@section('seo_keywords'){{ trans('horses.keywords') }}, {{ $horse['name'] ?? '' }}@endsection
 @section('og_type')article@endsection
-@section('og_title'){{ $horse['name'] ?? 'Bedew' }} — Ahalteke Bedewi@endsection
+@section('og_title'){{ $horse['name'] ?? trans('horses.default_breed') }} — {{ trans('horses.default_breed') }}@endsection
 @section('og_description'){{ \Illuminate\Support\Str::limit($horse['description'] ?? '', 160) }}@endsection
 @section('og_image'){{ asset('images/all_horses/' . pathinfo($horse['image'] ?? '1.webp', PATHINFO_FILENAME) . '.webp') }}@endsection
 
@@ -320,12 +320,12 @@
     {{-- Back button --}}
     <a href="{{ route('horses.all') }}" class="tk-back">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Ähli atlar
+        @lang('horses.all')
     </a>
 
     {{-- Mute toggle (only when video) --}}
     @if($horse->video_url)
-    <button class="tk-mute-btn" id="tkMuteBtn" onclick="tkToggleMute()" title="Ses">
+    <button class="tk-mute-btn" id="tkMuteBtn" onclick="tkToggleMute()" title="@lang('horses.sound')">
         🔇
     </button>
     @endif
@@ -333,10 +333,10 @@
     {{-- Horse info at bottom --}}
     <div class="tk-info">
         <h1 class="tk-horse-name">{{ $horse->name }}</h1>
-        <p class="tk-horse-breed">{{ $horse->breed ?? 'Ahalteke Bedewi' }}</p>
+        <p class="tk-horse-breed">{{ $horse->breed ?? trans('horses.default_breed') }}</p>
         <div class="tk-badges">
-            @if($horse->age)    <span class="tk-badge">{{ $horse->age }} ýaş</span> @endif
-            @if($horse->height) <span class="tk-badge">{{ $horse->height }} sm</span> @endif
+            @if($horse->age)    <span class="tk-badge">{{ trans('horses.age_value', ['count' => $horse->age]) }}</span> @endif
+            @if($horse->height) <span class="tk-badge">{{ trans('horses.height_value', ['count' => $horse->height]) }}</span> @endif
             @if($horse->color)  <span class="tk-badge">{{ $horse->color }}</span> @endif
             @if($horse->gender) <span class="tk-badge">{{ $horse->gender }}</span> @endif
         </div>
@@ -356,24 +356,24 @@
                 {{-- Stats --}}
                 @if($horse->age || $horse->height || $horse->breed)
                 <div class="hd-card">
-                    <p class="hd-card-title">Maglumatlar</p>
+                    <p class="hd-card-title">@lang('horses.info')</p>
                     <div class="hd-stats">
                         @if($horse->age)
                         <div class="hd-stat">
                             <div class="hd-stat-value">{{ $horse->age }}</div>
-                            <div class="hd-stat-label">Ýaşy (ýyl)</div>
+                            <div class="hd-stat-label">@lang('horses.age')</div>
                         </div>
                         @endif
                         @if($horse->height)
                         <div class="hd-stat">
                             <div class="hd-stat-value">{{ $horse->height }}</div>
-                            <div class="hd-stat-label">Boýy (sm)</div>
+                            <div class="hd-stat-label">@lang('horses.height')</div>
                         </div>
                         @endif
                         @if($horse->breed)
                         <div class="hd-stat">
                             <div class="hd-stat-value" style="font-size:0.85rem;">{{ $horse->breed }}</div>
-                            <div class="hd-stat-label">Tohumy</div>
+                            <div class="hd-stat-label">@lang('horses.breed')</div>
                         </div>
                         @endif
                     </div>
@@ -383,7 +383,7 @@
                 {{-- Description --}}
                 @if($horse->description)
                 <div class="hd-card">
-                    <p class="hd-card-title">Atyň taryhy</p>
+                    <p class="hd-card-title">@lang('horses.history')</p>
                     <p class="hd-desc">{{ $horse->description }}</p>
                 </div>
                 @endif
@@ -391,7 +391,7 @@
                 {{-- Gallery --}}
                 @if(count($images) > 0)
                 <div class="hd-card">
-                    <p class="hd-card-title">Surat galereýasy</p>
+                    <p class="hd-card-title">@lang('horses.gallery')</p>
                     <div class="hd-gallery">
                         @foreach($images as $imgUrl)
                         <div class="hd-gallery-item" onclick="hdOpenLightbox('{{ $imgUrl }}')">
@@ -407,16 +407,16 @@
             <div>
                 {{-- Quick info list --}}
                 <div class="hd-card">
-                    <p class="hd-card-title">Häsiýetnamasy</p>
+                    <p class="hd-card-title">@lang('horses.details')</p>
                     <ul style="list-style:none;padding:0;margin:0;">
                         @php
                             $infos = [
-                                'Ady'    => $horse->name,
-                                'Tohumy' => $horse->breed ?? 'Ahalteke Bedewi',
-                                'Ýaşy'  => $horse->age    ? $horse->age    . ' ýyl' : null,
-                                'Boýy'  => $horse->height ? $horse->height . ' sm'  : null,
-                                'Reňki' => $horse->color,
-                                'Jynsy' => $horse->gender,
+                                trans('horses.name')   => $horse->name,
+                                trans('horses.breed')  => $horse->breed ?? trans('horses.default_breed'),
+                                trans('horses.age')    => $horse->age,
+                                trans('horses.height') => $horse->height ? trans('horses.height_value', ['count' => $horse->height]) : null,
+                                trans('horses.color')  => $horse->color,
+                                trans('horses.gender') => $horse->gender,
                             ];
                         @endphp
                         @foreach($infos as $label => $value)
@@ -437,7 +437,7 @@
 
 {{-- Lightbox --}}
 <div class="hd-lightbox" id="hdLightbox" onclick="hdCloseLightbox()">
-    <button class="hd-lightbox-close" onclick="hdCloseLightbox()">×</button>
+    <button class="hd-lightbox-close" onclick="hdCloseLightbox()" aria-label="@lang('main.close')">×</button>
     <img id="hdLightboxImg" src="" alt="">
 </div>
 

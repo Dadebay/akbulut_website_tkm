@@ -11,35 +11,35 @@
     @hasSection('seo_title')
         <title>@yield('seo_title') | Akbulut</title>
     @else
-        <title>Türkmen Atlary — Ahalteke Bedewi | Akbulut</title>
+        <title>{{ trans('horses.title') }} — {{ trans('horses.default_breed') }} | Akbulut</title>
     @endif
 
     @hasSection('seo_description')
         <meta name="description" content="@yield('seo_description')">
     @else
-        <meta name="description" content="Akbulut kolleksiýasynyň Ahalteke bedewleri. Türkmenistanyň milli aty.">
+        <meta name="description" content="{{ trans('horses.description') }}">
     @endif
 
     @hasSection('seo_keywords')
         <meta name="keywords" content="@yield('seo_keywords')">
     @else
-        <meta name="keywords" content="Ahalteke, Türkmen aty, bedew, Akbulut, Türkmenistan">
+        <meta name="keywords" content="{{ trans('horses.keywords') }}">
     @endif
 
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type"        content="@yield('og_type', 'website')">
     <meta property="og:site_name"   content="Akbulut — ES Ak Bulut">
-    <meta property="og:title"       content="@yield('og_title', 'Türkmen Atlary — Akbulut')">
-    <meta property="og:description" content="@yield('og_description', 'Akbulut kolleksiýasynyň Ahalteke bedewleri.')">
+    <meta property="og:title"       content="@yield('og_title', trans('horses.title') . ' — Akbulut')">
+    <meta property="og:description" content="@yield('og_description', trans('horses.description'))">
     <meta property="og:image"       content="@yield('og_image', asset('images/all_horses/1.webp'))">
     <meta property="og:url"         content="{{ url()->current() }}">
     <meta name="twitter:card"        content="summary_large_image">
-    <meta name="twitter:title"       content="@yield('og_title', 'Türkmen Atlary — Akbulut')">
+    <meta name="twitter:title"       content="@yield('og_title', trans('horses.title') . ' — Akbulut')">
     <meta name="twitter:image"       content="@yield('og_image', asset('images/all_horses/1.webp'))">
 
     <meta name="google-site-verification" content="fca6f0b571c8d1af">
 
-    <link rel="shortcut icon" href="{{ asset('images/mini_logo_rounded.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/akbulut-favicon.png') }}?v=2" type="image/png" sizes="64x64">
 
     {{-- Google Analytics 4 --}}
     @if(config('app.google_analytics_id'))

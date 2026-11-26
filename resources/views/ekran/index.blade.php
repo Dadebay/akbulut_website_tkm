@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tk" data-theme="dark">
+<html lang="{{ app()->getLocale() }}" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Türkmen Atlary — Ekran {{ $screen }}</title>
-    <link rel="shortcut icon" href="{{ asset('images/mini_logo_rounded.png') }}" type="image/png">
+    <title>{{ trans('horses.title') }} — {{ trans('horses.screen') }} {{ $screen }}</title>
+    <link rel="icon" href="{{ asset('images/akbulut-favicon.png') }}?v=2" type="image/png" sizes="64x64">
     <link href="{{ asset('css/bootstrap.css') }}" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -148,19 +148,19 @@
         <div class="theme-track">
             <div class="theme-thumb"><span id="themeIcon">🌙</span></div>
         </div>
-        <span class="ek-site-title">Türkmen <span>Atlary</span></span>
+        <span class="ek-site-title">@lang('horses.title')</span>
     </div>
     <div class="ek-header-right">
-        <div class="ek-screen-badge">Ekran {{ $screen }}</div>
+        <div class="ek-screen-badge">@lang('horses.screen') {{ $screen }}</div>
         <div class="ek-screen-switch">
-            <a href="{{ route('ekran.index', 1) }}" class="{{ $screen == 1 ? 'active' : '' }}">Ekran 1</a>
-            <a href="{{ route('ekran.index', 2) }}" class="{{ $screen == 2 ? 'active' : '' }}">Ekran 2</a>
+            <a href="{{ route('ekran.index', 1) }}" class="{{ $screen == 1 ? 'active' : '' }}">@lang('horses.screen') 1</a>
+            <a href="{{ route('ekran.index', 2) }}" class="{{ $screen == 2 ? 'active' : '' }}">@lang('horses.screen') 2</a>
         </div>
     </div>
 </header>
 
 <main class="ek-main">
-    <div class="ek-section-label">{{ $screen == 1 ? 'Birinji' : 'Ikinji' }} ekran — 12 at</div>
+    <div class="ek-section-label">{{ trans($screen == 1 ? 'horses.screen_first' : 'horses.screen_second') }} — {{ trans('horses.horse_count', ['count' => count($horses)]) }}</div>
     <div class="ek-grid">
         @foreach($horses as $i => $horse)
         <a href="{{ route('ekran.show', ['screen' => $screen, 'id' => $horse['id']]) }}" class="ek-card">
@@ -172,13 +172,13 @@
                 <div class="ek-card-name">{{ $horse['name'] }}</div>
                 <div class="ek-card-breed">{{ $horse['breed'] }}</div>
                 <div class="ek-card-tags">
-                    <span class="ek-tag">{{ $horse['age'] }} ýaş</span>
+                    <span class="ek-tag">{{ trans('horses.age_value', ['count' => $horse['age']]) }}</span>
                     <span class="ek-tag">{{ $horse['color'] }}</span>
                 </div>
             </div>
             <div class="ek-card-cta">
                 <div class="ek-cta-btn">
-                    Giňişleýin
+                    @lang('horses.view_details')
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#050d1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
             </div>

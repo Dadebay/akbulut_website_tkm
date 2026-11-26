@@ -50,9 +50,9 @@
     <meta property="og:site_name"   content="Akbulut — ES Ak Bulut">
     <meta property="og:title"       content="@yield('og_title', 'Akbulut — ES Ak Bulut')">
     <meta property="og:description" content="@yield('og_description', 'ES Ak Bulut — Türkmenistanyň öňdebaryjy asma potolok önümçilik kärhanasy.')">
-    <meta property="og:image"       content="@yield('og_image', asset('images/logo-akbulut-ru.png'))">
-    <meta property="og:image:width"  content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image"       content="@yield('og_image', asset('images/akbulut-logo-blue.png'))">
+    <meta property="og:image:width"  content="3505">
+    <meta property="og:image:height" content="2031">
     <meta property="og:url"         content="{{ url()->current() }}">
     <meta property="og:locale"      content="{{ app()->getLocale() }}">
 
@@ -60,7 +60,7 @@
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:title"       content="@yield('og_title', 'Akbulut — ES Ak Bulut')">
     <meta name="twitter:description" content="@yield('og_description', 'ES Ak Bulut — Türkmenistanyň öňdebaryjy asma potolok önümçilik kärhanasy.')">
-    <meta name="twitter:image"       content="@yield('og_image', asset('images/logo-akbulut-ru.png'))">
+    <meta name="twitter:image"       content="@yield('og_image', asset('images/akbulut-logo-blue.png'))">
 
     {{-- Google Search Console --}}
     <meta name="google-site-verification" content="fca6f0b571c8d1af">
@@ -69,13 +69,15 @@
     {{-- <link rel="stylesheet" href="{{asset('css/app.css')}}" rel="stylesheet"> --}}
     <link href="{{asset('css/bootstrap.css')}}" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
 
     <link rel="stylesheet" href="{{asset('css/style.css')}}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
 
-    <link rel="shortcut icon" href="{{ asset('images/mini_logo_rounded.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/akbulut-favicon.png') }}?v=2" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="{{ asset('images/akbulut-touch-icon.png') }}?v=2" sizes="180x180">
 
     {{-- Yandex Metrika — Counter 109517902 --}}
     <!-- Yandex.Metrika counter -->
@@ -273,29 +275,45 @@
   "url": "https://akbulut.info",
   "logo": {
     "@type": "ImageObject",
-    "url": "{{ asset('images/logo-akbulut-ru.png') }}",
-    "width": 1200,
-    "height": 1200
+    "url": "{{ asset('images/akbulut-logo-blue.png') }}",
+    "width": 3505,
+    "height": 2031
   },
-  "image": "{{ asset('images/logo-akbulut-ru.png') }}",
+  "image": "{{ asset('images/akbulut-logo-blue.png') }}",
   "description": "AK BULUT — производитель гипсокартона, Boardline фасадных панелей (класс A1, EAC), металлического профиля и систем подвесных потолков. Экспорт в Казахстан, Узбекистан, Азербайджан и страны СНГ. Сертификаты EAC, ISO 9001/14001/45001. Логистика через паром Туркменбашы (Каспийское море).",
   "foundingDate": "2014",
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "G. Kuliyev köçesi 29",
+    "streetAddress": "2127-nji (G. Kuliýew) köçesi 1/2, Nurly Gadam binasy",
     "addressLocality": "Aşgabat",
     "addressCountry": "TM",
     "postalCode": "744000"
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 37.9563845,
-    "longitude": 58.4241547
+    "latitude": 37.946762,
+    "longitude": 58.441262
   },
   "telephone": ["+99312754244", "+99362140044"],
   "email": "info.akbulut.es@gmail.com",
-  "hasMap": "https://www.google.com/maps/place/Ak+bulut+%22HJ%22/@37.9565135,58.4239424,448m",
+  "hasMap": "https://maps.app.goo.gl/FZgbxQoPjz5ViL2X7",
+  "department": {
+    "@type": "LocalBusiness",
+    "name": "Ak Bulut Showroom",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "G. Kuliyev Street, 29",
+      "addressLocality": "Aşgabat",
+      "addressCountry": "TM"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 37.9563845,
+      "longitude": 58.4241547
+    },
+    "hasMap": "https://www.google.com/maps/place/Ak+bulut+%22HJ%22/@37.9565135,58.4239424,448m/data=!3m1!1e3!4m6!3m5!1s0x3f6fffea54fa4265:0x9e8711703cd46699!8m2!3d37.9563845!4d58.4241547!16s%2Fg%2F11h0bhhg48?entry=ttu"
+  },
   "sameAs": [
     "https://apps.apple.com/us/app/ak-bulut/id1639050009",
     "https://play.google.com/store/apps/details?id=com.gurbanov.akbulut"
@@ -581,8 +599,6 @@
         })
 
 
-        const sum = 29;
-
         // ── Modal open/close ──────────────────────────────────────
         function openCalcModal() {
             var overlay = document.getElementById('calcModalOverlay');
@@ -639,8 +655,8 @@
 
         // ── Calculate button ──────────────────────────────────────
         function showCalcResults(html) {
-            var area = $('.calc-area-badge, .calc-empty', '#calcResults');
             $('#calcResults').html(html);
+            $('#calcResults').append('<p class="calc-estimate-note">{{ trans('main.calc_estimate') }}</p>');
             $('#calcDivider').show();
             // Smooth scroll inside modal
             var modal = document.getElementById('calcModal');
@@ -655,24 +671,28 @@
 
             params.preventDefault();
 
-            var ini = $('.ini').val();
-            var uzynlygy = $('.uzynlygy').val();
+            var width = Number($('.ini').val());
+            var length = Number($('.uzynlygy').val());
+            var widthValid = Number.isFinite(width) && width >= 0.1;
+            var lengthValid = Number.isFinite(length) && length >= 0.1;
 
-            if(ini == null || ini == '' ||  uzynlygy == '' || uzynlygy == null){
-                // Highlight empty fields instead of alert
-                if (!ini || ini == '') $('.ini').css({'border-color':'#e53e3e','box-shadow':'0 0 0 4px rgba(229,62,62,0.12)'});
-                if (!uzynlygy || uzynlygy == '') $('.uzynlygy').css({'border-color':'#e53e3e','box-shadow':'0 0 0 4px rgba(229,62,62,0.12)'});
+            if (!widthValid || !lengthValid || !Number.isFinite(width * length)) {
+                if (!widthValid) $('.ini').css({'border-color':'#e53e3e','box-shadow':'0 0 0 4px rgba(229,62,62,0.12)'});
+                if (!lengthValid) $('.uzynlygy').css({'border-color':'#e53e3e','box-shadow':'0 0 0 4px rgba(229,62,62,0.12)'});
+                $('#calcResults').html('<div class="calc-empty"><p>{{ trans('main.calc_invalid') }}</p></div>');
+                $('#calcDivider').hide();
                 return;
             }
             $('.ini, .uzynlygy').css({'border-color':'', 'box-shadow':''});
 
-            var area = uzynlygy * ini;
+            var area = length * width;
             var select_potolok = $('.select_potolok').val();
+            var panelName = $('.select_potolok option:selected').text();
 
             if(select_potolok == 'winil6060' || select_potolok == 'lay-in-6060'){
-                renderLayIn6060OrWinil6060(area);
+                renderLayIn6060OrWinil6060(area, panelName);
             } else if(select_potolok == 'clip-in-3030' || select_potolok == 'clip-in-6060') {
-                renderKlipIn6060(area);
+                renderKlipIn(area, panelName, select_potolok == 'clip-in-3030' ? 0.09 : 0.36);
             } else if(select_potolok == 'winil60120') {
                 renderWinil60120(area);
             }
@@ -683,11 +703,11 @@
 
 
 
-        function renderLayIn6060OrWinil6060(sum)
+        function renderLayIn6060OrWinil6060(sum, panelName)
         {
             var html = `<div class="calc-area-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> ${sum.toFixed(2)} m²</div>
             <div class="calc-results-heading">{{trans('main.calc')}}</div>
-            <div class="calc-result-row"><img src="{{asset('images/8.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('main.vinil')}} 60x60</span><span class="calc-result-qty">${Math.ceil(sum / 0.36)}</span></div>
+            <div class="calc-result-row"><img src="{{asset('images/8.webp')}}" class="calc-result-thumb"><span class="calc-result-name">${panelName}</span><span class="calc-result-qty">${Math.ceil(sum / 0.36)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/3600mm.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('products.main-runner')}}</span><span class="calc-result-qty">${Math.ceil(sum * 0.22)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/13.webp')}}" class="calc-result-thumb"><span class="calc-result-name">T15/24 {{trans('products.kenar')}} 1200 mm</span><span class="calc-result-qty">${Math.ceil(sum * 1.25)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/13.webp')}}" class="calc-result-thumb"><span class="calc-result-name">T15/24 {{trans('products.kenar')}} 600 mm</span><span class="calc-result-qty">${Math.ceil(sum * 1.25)}</span></div>
@@ -698,11 +718,11 @@
             showCalcResults(html);
         }
 
-        function renderKlipIn6060(sum)
+        function renderKlipIn(sum, panelName, tileArea)
         {
             var html = `<div class="calc-area-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> ${sum.toFixed(2)} m²</div>
             <div class="calc-results-heading">{{trans('main.calc')}}</div>
-            <div class="calc-result-row"><img src="{{asset('images/17.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('main.clip-in')}} 60x60</span><span class="calc-result-qty">${Math.ceil(sum * 3)}</span></div>
+            <div class="calc-result-row"><img src="{{asset('images/17.webp')}}" class="calc-result-thumb"><span class="calc-result-name">${panelName}</span><span class="calc-result-qty">${Math.ceil(sum / tileArea)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/15.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('products.omega')}}</span><span class="calc-result-qty">${Math.ceil(sum * 1)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/c_profil.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('products.kenar')}}</span><span class="calc-result-qty">${Math.ceil(sum * 1)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/12.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('products.clip-in-connection-piece')}}</span><span class="calc-result-qty">${Math.ceil(sum * 1)}</span></div>
@@ -720,7 +740,7 @@
         {
             var html = `<div class="calc-area-badge"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> ${sum.toFixed(2)} m²</div>
             <div class="calc-results-heading">{{trans('main.calc')}}</div>
-            <div class="calc-result-row"><img src="{{asset('images/8.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('main.vinil')}} 60x120</span><span class="calc-result-qty">${Math.ceil(sum / 3)}</span></div>
+            <div class="calc-result-row"><img src="{{asset('images/8.webp')}}" class="calc-result-thumb"><span class="calc-result-name">{{trans('main.vinil')}} 60x120</span><span class="calc-result-qty">${Math.ceil(sum / 0.72)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/3600mm.webp')}}" class="calc-result-thumb"><span class="calc-result-name">T15/24 {{trans('products.main-runner')}} 3600 mm</span><span class="calc-result-qty">${Math.ceil(sum * 0.22)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/13.webp')}}" class="calc-result-thumb"><span class="calc-result-name">T15/24 {{trans('products.kenar')}} 1200 mm</span><span class="calc-result-qty">${Math.ceil(sum * 1.25)}</span></div>
             <div class="calc-result-row"><img src="{{asset('images/13.webp')}}" class="calc-result-thumb"><span class="calc-result-name">T15/24 {{trans('products.kenar')}} 600 mm</span><span class="calc-result-qty">${Math.ceil(sum * 1.25)}</span></div>
